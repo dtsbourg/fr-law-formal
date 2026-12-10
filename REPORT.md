@@ -110,6 +110,12 @@ To show what **true L3 compilation** looks like beyond L2 auditing, we compiled 
    - **Universal proofs:** `born_in_france_never_stateless` (`Art. 19-1`), `seamless_age_coverage_from_13` (proving zero birthday-boundary gaps across `Art. 21-11` al. 2 → al. 1 → `Art. 21-7`), `art_21_18_strictly_weakens_stage`, `marriage_5yr_always_suffices`.
 4. ***Code pénal* — Récidive légale** ([`lean/FrLaw/Recidive.lean`](lean/FrLaw/Recidive.lean) · `Art. 132-8`–`132-11`)
    - **Universal proofs & edge cases:** `art_132_8_permanent_escalation`, `art_132_9_lookback_cliff_at_year_6`, and `art_132_9_excludes_1yr_delit_after_crime` (strict `1 < y < 10` in `Art. 132-9` al. 2 excludes 1-year *délits* from general post-crime recidivism).
+5. ***Code électoral* — Scrutin municipal & Prime majoritaire** ([`lean/FrLaw/ScrutinMunicipal.lean`](lean/FrLaw/ScrutinMunicipal.lean) · `Art. L. 260`, `L. 262`, `L. 264`)
+   - **Universal proofs:** `seats_conserved` (`bonus + proportional = total` for all council sizes), `majority_bonus_at_least_half` (`n ≥ 4`), `odd_council_strict_majority` (odd councils `> 4` guarantee strict absolute majority from the bonus alone), `round2_implies_fusion` (`≥ 10 % → ≥ 5 %`), `at_most_one_round1_winner`.
+6. ***Code de commerce* — Catégories d'entreprises & Commissaire aux comptes** ([`lean/FrLaw/TailleEntreprise.lean`](lean/FrLaw/TailleEntreprise.lean) · `Art. D. 123-200`, `D. 221-5`, both updated March 2024)
+   - **Universal proofs & cross-article quirk:** `micro_implies_small`, `small_implies_medium`, `micro_never_needs_auditor`, AND `small_firm_can_still_need_auditor` — proving that a firm with `6M €` balance sheet, `12M €` turnover, and `30` employees is legally a *"petite entreprise"* (`D. 123-200`), yet still legally required to appoint a statutory auditor (`D. 221-5`)!
+7. ***Code de la consommation* — Droit de rétractation & Garantie légale** ([`lean/FrLaw/Retractation.lean`](lean/FrLaw/Retractation.lean) · `Art. L. 221-18`, `L. 221-20`, `L. 221-24`, `L. 217-3`, `L. 217-7`)
+   - **Universal proofs & edge case:** `withdrawal_at_least_14_days`, `presumption_le_warranty`, `new_physical_good_full_presumption`, AND `late_info_can_extend_past_12m_cap` — proving that if a seller supplies omitted pre-contractual info on day `375` of the 12-month extension, `L. 221-20` al. 2 (`d + 14 = 389`) actually extends the withdrawal deadline *past* the `379`-day cap!
 
 ---
 

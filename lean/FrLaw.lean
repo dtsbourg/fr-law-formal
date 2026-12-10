@@ -5,3 +5,6 @@ import FrLaw.PermisAPoints
 import FrLaw.Licenciement
 import FrLaw.Nationalite
 import FrLaw.Recidive
+import FrLaw.ScrutinMunicipal
+import FrLaw.TailleEntreprise
+import FrLaw.Retractation
