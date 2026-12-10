@@ -1,7 +1,7 @@
 """Cross-Article L2 Contradiction Miner (v2): L. (Statute) vs R./D. (Implementing Decree).
 
 Uses:
-1. Implementation graph: 64,805 (L., R./D.) pairs (same-number siblings + explicit citations).
+1. Implementation graph: 67,278 (L., R./D.) pairs (same-number siblings + explicit citations).
 2. Expanded deterministic French legal lexer:
    - Inequality bounds (`<`, `<=`, `>`, `>=`) on salaries, habitants, euros, m2, tonnes, jours, mois, ans, %.
    - Post-posed French bounds (`50 salariés et plus`, `3 500 habitants et plus`).

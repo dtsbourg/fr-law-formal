@@ -1,7 +1,15 @@
-"""Stream DILA LEGI global tar.gz and ingest all active French Code articles into SQLite."""
+"""Stream DILA LEGI global tar.gz and ingest all active French Code articles into SQLite.
+
+An article is active if it is in force on the archive's snapshot date:
+`ETAT = VIGUEUR`, or `ETAT = ABROGE_DIFF` (in force now, repeal already
+scheduled) with DATE_DEBUT <= snapshot < DATE_FIN. The second group holds
+about 5,300 articles in the 8 November 2026 archive, including almost all of
+the legislative part of the Code de procédure pénale, which is being recodified.
+"""
 
 from __future__ import annotations
 
+import argparse
 import os
 import re
 import sqlite3
@@ -13,6 +21,8 @@ from lxml import etree
 
 DB_PATH = "data/legi_codes.sqlite"
 TAR_PATH = "data/legi_global.tar.gz"
+# Date of the archive in TAR_PATH (Freemium_legi_global_20261108-140000.tar.gz).
+SNAPSHOT_DATE = "2026-11-08"
 
 
 def init_db(conn: sqlite3.Connection) -> None:
@@ -64,20 +74,27 @@ def extract_clean_text(contenu_elem) -> tuple[str, str, int]:
     return clean, raw_html, has_table
 
 
-def parse_article_xml(xml_bytes: bytes) -> tuple | None:
+def in_force(etat: str, date_debut: str, date_fin: str, as_of: str) -> bool:
+    if etat == "VIGUEUR":
+        return True
+    # In force today, with a repeal already scheduled for a later date.
+    return etat == "ABROGE_DIFF" and date_debut <= as_of < date_fin
+
+
+def parse_article_xml(xml_bytes: bytes, as_of: str = SNAPSHOT_DATE) -> tuple | None:
     try:
         root = etree.fromstring(xml_bytes)
     except Exception:
         return None
 
     etat = (root.findtext(".//META_ARTICLE/ETAT") or "").strip()
-    if etat != "VIGUEUR":
+    date_debut = (root.findtext(".//META_ARTICLE/DATE_DEBUT") or "").strip()
+    date_fin = (root.findtext(".//META_ARTICLE/DATE_FIN") or "").strip()
+    if not in_force(etat, date_debut, date_fin, as_of):
         return None
 
     art_id = (root.findtext(".//META_COMMUN/ID") or "").strip()
     num = (root.findtext(".//META_ARTICLE/NUM") or "").strip()
-    date_debut = (root.findtext(".//META_ARTICLE/DATE_DEBUT") or "").strip()
-    date_fin = (root.findtext(".//META_ARTICLE/DATE_FIN") or "").strip()
 
     texte_elem = root.find(".//CONTEXTE/TEXTE")
     code_cid = texte_elem.get("cid", "") if texte_elem is not None else ""
@@ -113,6 +130,10 @@ def parse_article_xml(xml_bytes: bytes) -> tuple | None:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description="Index the code articles in force in a LEGI archive.")
+    ap.add_argument("--as-of", default=SNAPSHOT_DATE, help="snapshot date of the archive, YYYY-MM-DD")
+    args = ap.parse_args()
+
     if not os.path.exists(TAR_PATH):
         print(f"Missing {TAR_PATH}", file=sys.stderr)
         sys.exit(1)
@@ -139,7 +160,7 @@ def main() -> None:
             f = tf.extractfile(member)
             if f is None:
                 continue
-            row = parse_article_xml(f.read())
+            row = parse_article_xml(f.read(), args.as_of)
             if row is not None:
                 batch.append(row)
                 inserted += 1
@@ -159,11 +180,13 @@ def main() -> None:
         conn.commit()
 
     elapsed = time.time() - t0
-    print(f"Done in {elapsed:.1f}s! Scanned {scanned:,} code XMLs, inserted {inserted:,} VIGUEUR articles.")
+    print(f"Done in {elapsed:.1f}s! Scanned {scanned:,} code XMLs, inserted {inserted:,} articles in force on {args.as_of}.")
+    for etat, cnt in conn.execute("SELECT etat, COUNT(*) FROM articles GROUP BY etat ORDER BY etat"):
+        print(f"  {cnt:7,}  {etat}")
 
     # Print summary of top codes
     cur = conn.execute("SELECT code_name, COUNT(*) FROM articles GROUP BY code_name ORDER BY COUNT(*) DESC LIMIT 15")
-    print("\nTop 15 codes in VIGUEUR:")
+    print("\nTop 15 codes in force:")
     for name, cnt in cur.fetchall():
         print(f"  {cnt:6,}  {name}")
     conn.close()

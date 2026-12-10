@@ -4,7 +4,7 @@ namespace FrLaw.CrossArticleFindings
 
 /-
 Cross-Article L2 Threshold Asymmetries (NOT direct statute-vs-decree contradictions):
-Across 64,805 `(L., R./D.)` pairs in active French Codes, manual full-text L0 review found
+Across 67,278 `(L., R./D.)` pairs in active French Codes, manual full-text L0 review found
 ZERO true hierarchy-of-norms contradictions — every candidate pair below governs distinct
 subpopulations, regimes, or paragraphs (`L. 3123-1` vs `R. 3120-6` EU equivalence;
 `L. 233-1` audit plan vs `D. 221-15-2` CEE subsidy; `L. 2223-1` al. 1 vs `R. 2223-1` al. 2).

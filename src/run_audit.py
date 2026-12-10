@@ -118,7 +118,7 @@ def main() -> None:
         all_findings.extend(check_list_brackets(art_id, code_name, num, text))
 
     elapsed = time.time() - t0
-    print(f"Audited {n_articles:,} VIGUEUR articles in {elapsed:.1f}s.")
+    print(f"Audited {n_articles:,} in-force articles in {elapsed:.1f}s.")
     counts = Counter(f.kind for f in all_findings)
     print("Findings by kind:")
     for k, v in counts.most_common():

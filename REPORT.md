@@ -2,7 +2,7 @@
 
 **Date:** December 10, 2026  
 **Corpus:** DILA `LEGI` Open Data Global Dump (`Freemium_legi_global_20261108-140000.tar.gz`, Nov 8, 2026)  
-**Coverage:** **All 76 active French Codes indexed** (`509,622` XML files scanned → **`160,019` active `VIGUEUR` articles**, `2,249` table-bearing articles, `64,805` `(L., R./D.)` implementation pairs).  
+**Coverage:** **All 76 active French Codes indexed** (`509,622` XML files scanned → **`165,362` articles in force**, `2,426` table-bearing articles, `67,278` `(L., R./D.)` implementation pairs).  
 **Toolchain:** Python 3.12 · `lxml` · Hugging Face **CamemBERT** (`spacy` `fr_dep_news_trf`) · **Z3** (`5.5.0`) · **Lean 4** (`v4.36.0`).
 
 ---
@@ -14,7 +14,7 @@ Recent viral "law in Lean 4" repositories (`lexifina/lean-us-law`, `dg996/dvns-l
 | Level | Description | What a Computer Can Check | Our Coverage in `fr-law-formal` |
 |---|---|---|---|
 | **L0** | Official source text & provenance | Separates promulgated law (`JORF`) from editorial consolidation glitches | Ingested DILA's official `LEGI` XML for all **76** active Codes with `LEGIARTI` + `JORFTEXT` IDs; verified top findings live on `legifrance.gouv.fr` |
-| **L1** | Outline tree & cross-reference graph | "Linker" checks (dangling citations, repealed targets) | Built the `64,805`-edge `(L., R./D.)` implementation graph across all 76 Codes (used as scaffolding for L2, not presented as "compiling the law") |
+| **L1** | Outline tree & cross-reference graph | "Linker" checks (dangling citations, repealed targets) | Built the `67,278`-edge `(L., R./D.)` implementation graph across all 76 Codes (used as scaffolding for L2, not presented as "compiling the law") |
 | **L2** | Typed quantities, dates, comparators & definitions | Linear arithmetic & SMT proofs (`unsat` intervals, boundary gaps, conflicting brackets, `L.` vs `R.`/`D.` drift) | **Full 76-code hybrid audit** (List Lexer + HTML Table Parser + CamemBERT + Z3) → **25 curated Lean 4 (`omega`) proofs** |
 | **L3** | Executable statutory rules & solver/proof checks | Runs statutes on facts; proves universal invariants, monotonicity, safety, and edge cases | **10 simplified executable Lean 4 baseline models** (§5), from the *Code de la route* to the *Code de la propriété intellectuelle* |
 | **L4** | Disputed facts, judgment & legal weight | Out of scope for compilers (courts, agencies, juries) | Explicitly out of scope; the findings describe the text only, not how administrations or courts apply it |
@@ -23,12 +23,12 @@ Recent viral "law in Lean 4" repositories (`lexifina/lean-us-law`, `dg996/dvns-l
 
 ## 2. Corpus Coverage (All 76 Active French Codes)
 
-Streaming `Freemium_legi_global_20261108-140000.tar.gz` via [`src/ingest_legi.py`](src/ingest_legi.py) (`106.1s`) indexed **every active (`ETAT = VIGUEUR`) article across all 76 consolidated French Codes**:
+Streaming `Freemium_legi_global_20261108-140000.tar.gz` via [`src/ingest_legi.py`](src/ingest_legi.py) (`112.5s`) indexed **every article in force on 8 November 2026 across all 76 consolidated French Codes**: those with `ETAT = VIGUEUR`, and those with `ETAT = ABROGE_DIFF` (in force, with a repeal already scheduled) whose `DATE_DEBUT ≤ 2026-11-08 < DATE_FIN`:
 
-- **Total active articles:** `160,019` (`52,107` `L.` / `LO.` legislative articles; `92,156` `R.` / `D.` regulatory articles; `15,756` unprefixed/annex/arrêté articles such as *Code civil*, *Code pénal*, *CGI*)
-- **Total articles containing HTML `<table>` schedules:** `2,249`
-- **Known gap:** the index keeps `ETAT = VIGUEUR` only, so it leaves out articles that are in force but already scheduled for repeal (`ETAT = ABROGE_DIFF`). On 8 November 2026 that is `5,343` more articles in force, `2,601` of them in the *Code de procédure pénale*, whose legislative part (art. 1 to 803-x) is scheduled for repeal and is therefore almost entirely missing. Counting by `DATE_DEBUT ≤ day < DATE_FIN` instead of by `ETAT` would include them.
-- **Largest codes:** *Code de la santé publique* (`13,552`), *Code du travail* (`11,479`), *Code rural et de la pêche maritime* (`9,736`), *Code des transports* (`9,178`), *Code de la sécurité sociale* (`7,338`), *Code de commerce* (`7,246`), *Code de l'environnement* (`7,232`), *CGCT* (`6,547`), *Code monétaire et financier* (`5,171`), *Code de l'éducation* (`5,017`).
+- **Total articles in force:** `165,362` (`53,785` `L.` / `LO.` legislative articles; `92,733` `R.` / `D.` regulatory articles; `18,844` unprefixed/annex/arrêté articles such as *Code civil*, *Code pénal*, *CGI*)
+- **Of which scheduled for repeal (`ABROGE_DIFF`):** `5,343`, including `2,601` in the *Code de procédure pénale*, whose legislative part is being recodified. An earlier version of the index kept `ETAT = VIGUEUR` only and missed them; rerunning every extractor with them included changed no single-article finding and added one cross-article candidate (`L. 1142-8` vs `D. 1142-2`, two regimes by company size, not a contradiction).
+- **Total articles containing HTML `<table>` schedules:** `2,426`
+- **Largest codes:** *Code de la santé publique* (`13,668`), *Code du travail* (`11,595`), *Code rural et de la pêche maritime* (`9,826`), *Code des transports* (`9,273`), *Code de la sécurité sociale* (`7,417`), *Code de commerce* (`7,284`), *Code de l'environnement* (`7,276`), *CGCT* (`6,598`), *Code monétaire et financier* (`5,313`), *Code de l'éducation* (`5,054`).
 
 ---
 
@@ -39,9 +39,9 @@ Pure regex fails on variable binding in legal prose, and we did not want a gener
 | Extractor | Target Surface | Runtime | Stage 1 Candidates | Post-Filter / Z3 | Key Finding / Lesson |
 |---|---|---:|---:|---:|---|
 | **1. List Lexer** ([`lexer_l2.py`](src/lexer_l2.py)) | `1°/2°`, `a)/b)`, `-` lists | 9.5 s | 15 | 15 | High precision once French comparator word-order (`égale ou supérieure à` vs `supérieure ou égale à`) is normalized |
-| **2. HTML Table Parser** ([`table_parser.py`](src/table_parser.py)) | `2,249` table-bearing articles | 2.7 s | 30 | 30 | Uncovered the **999-habitant hole** in a 2026 decree (`R. 5215-2-1`), the **10 M€ TV tax gap** (`L. 453-20`), and **conflicting fees** (`A. 663-21`) |
+| **2. HTML Table Parser** ([`table_parser.py`](src/table_parser.py)) | `2,426` table-bearing articles | 2.7 s | 30 | 30 | Uncovered the **999-habitant hole** in a 2026 decree (`R. 5215-2-1`), the **10 M€ TV tax gap** (`L. 453-20`), and **conflicting fees** (`A. 663-21`) |
 | **3. Hybrid CamemBERT + Lexer** ([`hybrid_camembert.py`](src/hybrid_camembert.py)) | Free prose + spelled-out French numbers (*seize ans*, *six mois*, *trois jours*) | 17.1 s + 10.6 s CamemBERT (8.7 art/s) | 94 | **47** *(38 candidates with different syntactic heads filtered out; rejects unlabelled)* | Filtered 40% of candidates via syntactic head matching; uncovered free-prose omissions (`L. 3163-1`, `R. 6152-82`, `R. 6152-942`, `R. 5521-8`) |
-| **4. Cross-Article `L.` vs `R.`/`D.`** ([`cross_article_lr_v2.py`](src/cross_article_lr_v2.py)) | `64,805` `(L., R./D.)` implementation pairs | 13.8 s + 4.0 s CamemBERT embeddings | 42 | 23 ranked by cosine sim | **Honest negative result:** **0** true statute-vs-decree contradictions survived full-text L0 review (all candidates governed distinct stages, regimes, or subpopulations) |
+| **4. Cross-Article `L.` vs `R.`/`D.`** ([`cross_article_lr_v2.py`](src/cross_article_lr_v2.py)) | `67,278` `(L., R./D.)` implementation pairs | 13.7 s + CamemBERT embeddings | 43 | 24 ranked by cosine sim | **Honest negative result:** **0** true statute-vs-decree contradictions survived full-text L0 review (all candidates governed distinct stages, regimes, or subpopulations) |
 | **5. Extra Deterministic Checks** ([`check_extra_l2.py`](src/check_extra_l2.py)) | Impossible dates (`31 avril`, `29/02/2023`), same-clause `unsat`, reversed `du D1 au D2` | 4.4 s | 0 | 0 | Human review (*Conseil d'État*, *SGG*, DILA) catches obvious calendar typos, but systematically misses strict-vs-inclusive boundary omissions |
 
 ---
@@ -89,7 +89,7 @@ All 25 findings below compile cleanly in Lean 4 with zero errors and zero `sorry
 
 ### D. Cross-Article `L.` (Statute) vs. `R.`/`D.` (Decree) — Documented Negative Result (3 Threshold Asymmetries)
 
-Across all `64,805` `(L., R./D.)` pairs, **0 true statute-vs-decree contradictions survived full-text L0 review**. The three pairs below (documented in [`CrossArticleFindings.lean`](lean/FrLaw/CrossArticleFindings.lean)) all govern distinct subpopulations, regimes, or paragraphs:
+Across all `67,278` `(L., R./D.)` pairs, **0 true statute-vs-decree contradictions survived full-text L0 review**. The three pairs below (documented in [`CrossArticleFindings.lean`](lean/FrLaw/CrossArticleFindings.lean)) all govern distinct subpopulations, regimes, or paragraphs:
 
 | # | Code & Articles | Légifrance (L0) | Witness | Discrepancy |
 |---:|---|---|---|---|

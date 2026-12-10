@@ -26,9 +26,9 @@ Everything is open-sourced in [`dtsbourg/fr-law-formal`](https://github.com/dtsb
 DILA (the French government's legal publisher) publishes the entire consolidated French legal corpus (`LEGI`) as a free XML archive under *Licence Ouverte v2.0*. I downloaded the November 8, 2026 global dump (`1.26 GB`) and streamed it through `gzip -dc` and `lxml` (`106s`) into SQLite:
 
 - **509,622** XML files scanned across **76 active French Codes**
-- **160,019** articles marked `ETAT = VIGUEUR` indexed *(note: filtering strictly on `ETAT = VIGUEUR` skipped 5,382 additional articles currently in force that carry a scheduled future repeal/modification date—2,601 of them in the recodified Code de procédure pénale; checking those separately didn't surface new single-article hits)*
-- **2,249** articles containing HTML `<table>` schedules
-- **64,805** `(L., R./D.)` statute-to-implementing-decree pairs
+- **165,362** articles in force indexed *(`160,019` marked `ETAT = VIGUEUR`, plus `5,343` in force with a repeal already scheduled, `2,601` of them in the recodified Code de procédure pénale; including them changed no single-article finding)*
+- **2,426** articles containing HTML `<table>` schedules
+- **67,278** `(L., R./D.)` statute-to-implementing-decree pairs
 
 Now came the actual hard part: **parsing legal French into typed constraints without drowning in false positives.**
 
@@ -55,7 +55,7 @@ Our very first 8-second regex pass (`v0.1`) immediately exposed two classic lega
 Rather than letting a generative model normalize `<` vs. `<=` (which we didn't want to risk without building a full LLM benchmark), we split the work across three specialized extractors (~60–70 seconds total runtime after the one-time 106s XML ingestion):
 
 1. **Deterministic Legal Lexer (`src/lexer_l2.py`):** Owns exact numbers (digits *and* spelled-out French words like *seize ans*, *six mois*, *trois jours*), dates, units, and strict `<` / `<=` / `>` / `>=` normalization.
-2. **HTML `<table>` Bracket Parser (`src/table_parser.py`) + Z3:** Parses the `2,249` table-bearing articles directly from `<BLOC_TEXTUEL>` XML and uses Z3 to find multi-value holes, inverted rows, and conflicting overlaps across arbitrary row intervals. This is where Z3 did genuinely nontrivial solver work.
+2. **HTML `<table>` Bracket Parser (`src/table_parser.py`) + Z3:** Parses the `2,426` table-bearing articles directly from `<BLOC_TEXTUEL>` XML and uses Z3 to find multi-value holes, inverted rows, and conflicting overlaps across arbitrary row intervals. This is where Z3 did genuinely nontrivial solver work.
 3. **Hugging Face CamemBERT (`fr_dep_news_trf`) (`src/hybrid_camembert.py`):** Runs on the `94` Stage 1 free-prose candidates (`10.6s` on Apple Silicon). Walking the CamemBERT dependency tree from each bound to its governing noun/verb lemma (`fabriquer`, `travailleur`, `commune`, `enfant`) filtered out **38 of 94 candidates (40%)** whose bounds attached to different syntactic heads *(note: we did not manually label all 38 rejected candidates, so this is a filter rate, not a measured false-positive rate—and the Z3 step on the remaining single-variable `< v` / `> v` prose pairs is a formal witness check rather than a nontrivial search)*.
 
 ---
@@ -65,7 +65,7 @@ Rather than letting a generative model normalize `<` vs. `<=` (which we didn't w
 The **negative results** are just as telling as the hits:
 - **Impossible calendar dates** (`"31 avril"`, `"29 février 2023"`, `"31/06/2021"`): **0 hits**.
 - **Reversed date ranges** (`"du 1er janvier 2025 au 31 décembre 2023"`): **0 hits**.
-- **Stale *Loi PACTE* `20 → 50 salariés` decree drifts** across all `64,805` `(L., R./D.)` pairs: **0 hits**.
+- **Stale *Loi PACTE* `20 → 50 salariés` decree drifts** across all `67,278` `(L., R./D.)` pairs: **0 hits**.
 - **True cross-article `L.` vs. `R.`/`D.` contradictions:** **0 hits** (more on this below!).
 
 French legislative review (*Conseil d'État*, *SGG*, DILA) is good at catching obvious calendar typos and sweeping headcount reforms. What slips through are **boundary omissions and table gaps**.
@@ -90,7 +90,7 @@ Honesty matters here too: several of our 22 verified omissions have little or no
 
 ## Cross-Article `L.` vs. `R.`/`D.`: An Honest Negative Result
 
-French codes encode the hierarchy of norms right in the article numbers: `L.` (Parliamentary statute) vs. `R.`/`D.` (implementing decree). We built the **64,805-pair `(L., R./D.)` graph** and ranked boundary flips and deadline-cap candidates with **CamemBERT sentence embeddings**.
+French codes encode the hierarchy of norms right in the article numbers: `L.` (Parliamentary statute) vs. `R.`/`D.` (implementing decree). We built the **67,278-pair `(L., R./D.)` graph** and ranked boundary flips and deadline-cap candidates with **CamemBERT sentence embeddings**.
 
 **Result: 0 true statute-vs-decree contradictions survived full-text L0 review.**
 
@@ -125,7 +125,7 @@ To contrast automated L2 auditing with **L3**, we hand-compiled **10 simplified 
 This project is **not** an exhaustive census of bugs in French law, and our 10 L3 modules are clean baseline models—not production legal compilers like DGFiP's tax engine or Catala.
 
 Running L0 → L2 → L3 end-to-end made one thing crystal clear:
-- **L2 scales today** (~60–70s across 160,019 `VIGUEUR` articles) and reliably surfaces real boundary omissions and table holes—though every hit still requires full-text L0 review to separate real defects from distinct regimes and measure-zero drafting quirks.
+- **L2 scales today** (~60–70s across 165,362 articles in force) and reliably surfaces real boundary omissions and table holes—though every hit still requires full-text L0 review to separate real defects from distinct regimes and measure-zero drafting quirks.
 - **L3 is still a manual craft.** Proving universal properties over statutory state machines is where Lean 4 truly shines—and where human legal reading remains indispensable.
 
 Everything is MIT-licensed at **[github.com/dtsbourg/fr-law-formal](https://github.com/dtsbourg/fr-law-formal)** (`cd lean && lake build` verifies all 30 jobs in a few seconds).

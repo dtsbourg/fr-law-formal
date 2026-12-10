@@ -1,6 +1,6 @@
 """Cross-Article L2 Contradiction Miner: L. (Statute) vs R./D. (Implementing Decree).
 
-Detects two high-signal classes of hierarchy-of-norms conflicts across all 160,019 active French Code articles:
+Detects two high-signal classes of hierarchy-of-norms conflicts across all active French Code articles:
 1. Boundary Flip: `L.` and its implementing `R./D.` share the EXACT same threshold value & unit,
    same syntactic head (verified by CamemBERT `fr_dep_news_trf`), but disagree on strict vs inclusive
    (e.g., `L.` says `>= 50 salariés` while `R.` says `> 50 salariés`).
