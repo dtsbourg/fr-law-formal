@@ -3,9 +3,12 @@ import FrLaw.Model
 namespace FrLaw.CrossArticleFindings
 
 /-
-Verified Cross-Article L2 Findings: Statute (`L.`) vs. Implementing Decree (`R.` / `D.`)
-Discovered across 64,805 `(L., R./D.)` pairs in active French Codes using
-CamemBERT (`fr_dep_news_trf`) sentence-embedding alignment + Z3 + manual L0 audit.
+Cross-Article L2 Threshold Asymmetries (NOT direct statute-vs-decree contradictions):
+Across 64,805 `(L., R./D.)` pairs in active French Codes, manual full-text L0 review found
+ZERO true hierarchy-of-norms contradictions — every candidate pair below governs distinct
+subpopulations, regimes, or paragraphs (`L. 3123-1` vs `R. 3120-6` EU equivalence;
+`L. 233-1` audit plan vs `D. 221-15-2` CEE subsidy; `L. 2223-1` al. 1 vs `R. 2223-1` al. 2).
+Kept here purely as documented negative-result / threshold-asymmetry examples.
 -/
 
 /-- Code des transports, Art. L. 3123-1 (since 2019) vs. Art. R. 3120-6 (since 2026-08-12):

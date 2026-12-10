@@ -26,9 +26,9 @@ def noticeMonths (seniorityMonths : Nat) (reason : DismissalReason) : Option Nat
     else if seniorityMonths < 24 then some 1
     else some 2
 
-/-- Legal severance pay (`L. 1234-9` + `R. 1234-2`), in exact twelfths of a monthly salary
-    for whole completed years (gated at ≥ 8 months seniority, 0 for faute grave).
-    `1/4` month/yr = `3` twelfths/yr for years ≤ 10; `1/3` month/yr = `4` twelfths/yr for years > 10. -/
+/-- Simplified whole-year legal severance pay (`L. 1234-9` + `R. 1234-2`), in exact twelfths of a
+    monthly salary (gated at ≥ 8 months seniority, 0 for faute grave).
+    Note: omits proportional credit for incomplete years (`R. 1234-1` / `R. 1234-2`) for integer clarity. -/
 def legalSeveranceTwelfths (seniorityMonths : Nat) (reason : DismissalReason) : Nat :=
   match reason with
   | .fauteGrave => 0

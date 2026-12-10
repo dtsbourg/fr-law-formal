@@ -39,8 +39,8 @@ Pure regex fails on variable binding in legal prose; pure LLMs silently flip `<`
 |---|---|---:|---:|---:|---|
 | **1. List Lexer** ([`lexer_l2.py`](src/lexer_l2.py)) | `1°/2°`, `a)/b)`, `-` lists | 9.5 s | 15 | 15 | High precision once French comparator word-order (`égale ou supérieure à` vs `supérieure ou égale à`) is normalized |
 | **2. HTML Table Parser** ([`table_parser.py`](src/table_parser.py)) | `2,249` table-bearing articles | 2.7 s | 30 | 30 | Uncovered the **999-habitant hole** in a 2026 decree (`R. 5215-2-1`), the **10 M€ TV tax gap** (`L. 453-20`), and **conflicting fees** (`A. 663-21`) |
-| **3. Hybrid CamemBERT + Lexer** ([`hybrid_camembert.py`](src/hybrid_camembert.py)) | Free prose + spelled-out French numbers (*seize ans*, *six mois*, *trois jours*) | 17.1 s + 10.6 s CamemBERT (8.7 art/s) | 94 | **47** *(38 diff-head false positives rejected by CamemBERT)* | **40% false-positive reduction** via syntactic head matching; uncovered free-prose bugs (`L. 3163-1`, `R. 6152-82`, `R. 6152-942`, `R. 5521-8`) |
-| **4. Cross-Article `L.` vs `R.`/`D.`** ([`cross_article_lr_v2.py`](src/cross_article_lr_v2.py)) | `64,805` `(L., R./D.)` implementation pairs | 13.8 s + 4.0 s CamemBERT embeddings | 42 | 23 ranked by cosine sim | Found **0** surviving stale *Loi PACTE* `20 → 50 salariés` drifts, **0** same-stage deadline cap violations, and **3** verified strict-vs-inclusive flips |
+| **3. Hybrid CamemBERT + Lexer** ([`hybrid_camembert.py`](src/hybrid_camembert.py)) | Free prose + spelled-out French numbers (*seize ans*, *six mois*, *trois jours*) | 17.1 s + 10.6 s CamemBERT (8.7 art/s) | 94 | **47** *(38 candidates with different syntactic heads filtered out; rejects unlabelled)* | Filtered 40% of candidates via syntactic head matching; uncovered free-prose omissions (`L. 3163-1`, `R. 6152-82`, `R. 6152-942`, `R. 5521-8`) |
+| **4. Cross-Article `L.` vs `R.`/`D.`** ([`cross_article_lr_v2.py`](src/cross_article_lr_v2.py)) | `64,805` `(L., R./D.)` implementation pairs | 13.8 s + 4.0 s CamemBERT embeddings | 42 | 23 ranked by cosine sim | **Honest negative result:** **0** true statute-vs-decree contradictions survived full-text L0 review (all candidates governed distinct stages, regimes, or subpopulations) |
 | **5. Extra Deterministic Checks** ([`check_extra_l2.py`](src/check_extra_l2.py)) | Impossible dates (`31 avril`, `29/02/2023`), same-clause `unsat`, reversed `du D1 au D2` | 4.4 s | 0 | 0 | Human review (*Conseil d'État*, *SGG*, DILA) catches obvious calendar typos, but systematically misses strict-vs-inclusive boundary omissions |
 
 ---
@@ -71,7 +71,7 @@ All 25 findings below compile cleanly in Lean 4 with zero errors and zero `sorry
 | 11 | **Code monétaire et financier**, Art. D. 762-8 *(also D. 763-8, D. 764-8)* | [LEGIARTI000046633190](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046633190) | `y = 2 ans` | Stock valuation: `plus d'un an, mais moins de deux ans` vs `plus de deux ans` |
 | 12 | **CCH**, Art. R. 315-32 | [LEGIARTI000039042305](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039042305) | `y = 2 ans` | PEL termination: `moins de deux ans` vs `plus de deux ans` |
 | 13 | **Code des transports**, Art. R. 5521-8 | [LEGIARTI000051480859](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051480859) | `len < 24m, days = 3` | **2D gap:** `len < 24 ∧ days < 3` vs `len ≥ 24 ∨ days > 3` (drafter remembered `≥` for 24 m, forgot it for 3 days) |
-| 14 | **CGCT**, Art. R. 2336-3 *(since 2013)* | [LEGIARTI000027375982](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027375982) | `x = 10 000 €` | FPIC collection: `< 10 000 €` vs `> 10 000 €` *(silently patched to `≥` in Ministry guidance)* |
+| 14 | **CGCT**, Art. R. 2336-3 *(since 2013)* | [LEGIARTI000027375982](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027375982) | `x = 10 000 €` | FPIC collection: `< 10 000 €` vs `> 10 000 €` |
 | 15 | **CGCT**, Art. R. 2336-6 *(since 2013)* | [LEGIARTI000027375968](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027375968) | `x = 10 000 €` | FPIC disbursement: `< 10 000 €` vs `> 10 000 €` |
 | 16 | **CGCT**, Art. D. 3142-1 *(since 2000)* | [LEGIARTI000006397296](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006397296) | `x = 2 000 hab.` | Electoral colleges: `moins de 2 000 habitants` vs `plus de 2 000 habitants` |
 | 17 | **CGCT**, Art. L. 1111-9-1 & D. 1111-2 *(since 2025)* | [LEGIARTI000045210209](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045210209) | `x = 30 000 hab.` | EPCI colleges in both statute & decree: `moins de 30 000 habitants` vs `plus de 30 000 habitants` |
@@ -86,7 +86,9 @@ All 25 findings below compile cleanly in Lean 4 with zero errors and zero `sorry
 | 21 | **CCH**, Art. R. 861-20 | [LEGIARTI000047398875](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047398875) | `1er janvier 2023` | Logements-foyers financing: `avant le 1er janvier 2023` vs `après le 1er janvier 2023` |
 | 22 | **Code de l'environnement**, Art. R. 431-8 | [LEGIARTI000006838391](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006838391) | `1er octobre 2006` | Fish farm authorization: `avant le 1er octobre 2006` vs `après le 1er octobre 2006` |
 
-### D. Cross-Article `L.` (Statute) vs. `R.`/`D.` (Decree) Boundary Flips (3 Theorems)
+### D. Cross-Article `L.` (Statute) vs. `R.`/`D.` (Decree) — Documented Negative Result (3 Threshold Asymmetries)
+
+Across all `64,805` `(L., R./D.)` pairs, **0 true statute-vs-decree contradictions survived full-text L0 review**. The three pairs below (documented in [`CrossArticleFindings.lean`](lean/FrLaw/CrossArticleFindings.lean)) all govern distinct subpopulations, regimes, or paragraphs:
 
 | # | Code & Articles | Légifrance (L0) | Witness | Discrepancy |
 |---:|---|---|---|---|
@@ -119,7 +121,7 @@ To show what **true L3 compilation** looks like beyond L2 auditing, we compiled 
 8. ***Code civil* — Réserve héréditaire & Quotité disponible** ([`lean/FrLaw/Succession.lean`](lean/FrLaw/Succession.lean) · `Art. 913`, `914-1`)
    - **Universal proofs:** `estate_conserved` (`réserve + quotité = 12/12` for all family sizes), `quotite_at_least_quarter`, `reserve_monotone_in_children`, and `children_displace_spouse_reserve`.
 9. ***Code de procédure pénale* — Prescription & Garde à vue** ([`lean/FrLaw/ProcedurePenale.lean`](lean/FrLaw/ProcedurePenale.lean) · `Art. 7`–`9`, `63`, `706-88`)
-   - **Universal proofs:** `prescription_strict_hierarchy` (`1 < 6 < 20 < 30` yrs), `minor_victim_always_expires_at_48` (clock starts at majority for any minor victim `< 18`), `garde_a_vue_strict_ladder` (`24h < 48h < 96h < 144h`), and `garde_a_vue_bounded_by_144`.
+   - **Universal proofs (baseline model, excluding interruption/suspension & `Art. 7` al. 4 rolling extension):** `prescription_strict_hierarchy` (`1 < 6 < 20 < 30` yrs), `minor_victim_baseline_expires_at_48` (baseline clock starts at majority for any minor victim `< 18`), `garde_a_vue_strict_ladder` (`24h < 48h < 96h < 144h`), and `garde_a_vue_bounded_by_144`.
 10. ***Code de la propriété intellectuelle* — Durée du droit d'auteur** ([`lean/FrLaw/DroitAuteur.lean`](lean/FrLaw/DroitAuteur.lean) · `Art. L. 123-1`–`L. 123-4`)
     - **Universal proofs & quirk:** `collaborative_ge_any_coauthor` (proven by list induction over co-authors), and `posthumous_late_disclosure_revives_25yr` (disclosing a posthumous work 1 year *after* the 70-year term expires triggers a fresh 25-year monopoly ending at `deathYear + 96` vs `deathYear + 70`).
 

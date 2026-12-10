@@ -50,9 +50,10 @@ theorem prescription_strict_hierarchy :
     prescriptionYears .crime < prescriptionYears .crimeTerrorOrMinorVictim := by
   decide
 
-/-- For ANY minor victim (`age < 18`), the 30-year criminal statute of limitations expires
-    at exact age 48 (`18 + 30`), regardless of how young the victim was at the time of the crime. -/
-theorem minor_victim_always_expires_at_48 (age : Nat) (h : age < 18) :
+/-- Baseline limitation age for a minor victim (`Art. 7` al. 3, absent interruption,
+    suspension, or the rolling extension / `prescription glissante` of `Art. 7` al. 4):
+    clock starts at majority (age 18) if `victimAgeAtOffense < 18`, giving baseline expiry at age 48. -/
+theorem minor_victim_baseline_expires_at_48 (age : Nat) (h : age < 18) :
     minorVictimExpirationAge age = 48 := by
   unfold minorVictimExpirationAge
   simp only [h, ↓reduceIte]
