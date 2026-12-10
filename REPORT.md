@@ -116,6 +116,12 @@ To show what **true L3 compilation** looks like beyond L2 auditing, we compiled 
    - **Universal proofs & cross-article quirk:** `micro_implies_small`, `small_implies_medium`, `micro_never_needs_auditor`, AND `small_firm_can_still_need_auditor` — proving that a firm with `6M €` balance sheet, `12M €` turnover, and `30` employees is legally a *"petite entreprise"* (`D. 123-200`), yet still legally required to appoint a statutory auditor (`D. 221-5`)!
 7. ***Code de la consommation* — Droit de rétractation & Garantie légale** ([`lean/FrLaw/Retractation.lean`](lean/FrLaw/Retractation.lean) · `Art. L. 221-18`, `L. 221-20`, `L. 221-24`, `L. 217-3`, `L. 217-7`)
    - **Universal proofs & edge case:** `withdrawal_at_least_14_days`, `presumption_le_warranty`, `new_physical_good_full_presumption`, AND `late_info_can_extend_past_12m_cap` — proving that if a seller supplies omitted pre-contractual info on day `375` of the 12-month extension, `L. 221-20` al. 2 (`d + 14 = 389`) actually extends the withdrawal deadline *past* the `379`-day cap!
+8. ***Code civil* — Réserve héréditaire & Quotité disponible** ([`lean/FrLaw/Succession.lean`](lean/FrLaw/Succession.lean) · `Art. 913`, `914-1`)
+   - **Universal proofs:** `estate_conserved` (`réserve + quotité = 12/12` for all family sizes), `quotite_at_least_quarter`, `reserve_monotone_in_children`, and `children_displace_spouse_reserve`.
+9. ***Code de procédure pénale* — Prescription & Garde à vue** ([`lean/FrLaw/ProcedurePenale.lean`](lean/FrLaw/ProcedurePenale.lean) · `Art. 7`–`9`, `63`, `706-88`)
+   - **Universal proofs:** `prescription_strict_hierarchy` (`1 < 6 < 20 < 30` yrs), `minor_victim_always_expires_at_48` (clock starts at majority for any minor victim `< 18`), `garde_a_vue_strict_ladder` (`24h < 48h < 96h < 144h`), and `garde_a_vue_bounded_by_144`.
+10. ***Code de la propriété intellectuelle* — Durée du droit d'auteur** ([`lean/FrLaw/DroitAuteur.lean`](lean/FrLaw/DroitAuteur.lean) · `Art. L. 123-1`–`L. 123-4`)
+    - **Universal proofs & quirk:** `collaborative_ge_any_coauthor` (proven by list induction over co-authors), and `posthumous_late_disclosure_revives_25yr` (disclosing a posthumous work 1 year *after* the 70-year term expires triggers a fresh 25-year monopoly ending at `deathYear + 96` vs `deathYear + 70`).
 
 ---
 

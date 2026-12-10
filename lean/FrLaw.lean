@@ -8,3 +8,6 @@ import FrLaw.Recidive
 import FrLaw.ScrutinMunicipal
 import FrLaw.TailleEntreprise
 import FrLaw.Retractation
+import FrLaw.Succession
+import FrLaw.ProcedurePenale
+import FrLaw.DroitAuteur
