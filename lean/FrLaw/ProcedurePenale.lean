@@ -51,7 +51,7 @@ theorem prescription_strict_hierarchy :
   decide
 
 /-- Baseline limitation age for a minor victim (`Art. 7` al. 3, absent interruption,
-    suspension, or the rolling extension / `prescription glissante` of `Art. 7` al. 4):
+    suspension, or the rolling extension / `prescription glissante` of `Art. 7` al. 3):
     clock starts at majority (age 18) if `victimAgeAtOffense < 18`, giving baseline expiry at age 48. -/
 theorem minor_victim_baseline_expires_at_48 (age : Nat) (h : age < 18) :
     minorVictimExpirationAge age = 48 := by

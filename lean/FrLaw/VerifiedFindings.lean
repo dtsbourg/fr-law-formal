@@ -136,7 +136,7 @@ theorem transports_R5521_8_gap_3jours :
     FPIC contribution collection:
       1° "inférieur à 10 000 euros" (lump sum)
       2° "supérieur à 10 000 euros" (monthly)
-    Exact 10,000 € is uncovered (silently patched in Ministry guidance). -/
+    Exact 10,000 € is uncovered by the text. -/
 theorem cgct_R2336_3_gap_10000eur :
     ∃ x : Int, x = 10000 ∧ ¬ ((x < 10000) ∨ (x > 10000)) := by
   exact ⟨10000, rfl, by omega⟩

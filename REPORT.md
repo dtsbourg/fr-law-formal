@@ -2,7 +2,7 @@
 
 **Date:** December 10, 2026  
 **Corpus:** DILA `LEGI` Open Data Global Dump (`Freemium_legi_global_20261108-140000.tar.gz`, Nov 8, 2026)  
-**Coverage:** **100% of all 76 active French Codes** (`509,622` XML files scanned → **`160,019` active `VIGUEUR` articles**, `2,249` table-bearing articles, `64,805` `(L., R./D.)` implementation pairs).  
+**Coverage:** **All 76 active French Codes indexed** (`509,622` XML files scanned → **`160,019` active `VIGUEUR` articles**, `2,249` table-bearing articles, `64,805` `(L., R./D.)` implementation pairs).  
 **Toolchain:** Python 3.12 · `lxml` · Hugging Face **CamemBERT** (`spacy` `fr_dep_news_trf`) · **Z3** (`5.5.0`) · **Lean 4** (`v4.36.0`).
 
 ---
@@ -16,8 +16,8 @@ Recent viral "law in Lean 4" repositories (`lexifina/lean-us-law`, `dg996/dvns-l
 | **L0** | Official source text & provenance | Separates promulgated law (`JORF`) from editorial consolidation glitches | Ingested DILA's official `LEGI` XML for all **76** active Codes with `LEGIARTI` + `JORFTEXT` IDs; verified top findings live on `legifrance.gouv.fr` |
 | **L1** | Outline tree & cross-reference graph | "Linker" checks (dangling citations, repealed targets) | Built the `64,805`-edge `(L., R./D.)` implementation graph across all 76 Codes (used as scaffolding for L2, not presented as "compiling the law") |
 | **L2** | Typed quantities, dates, comparators & definitions | Linear arithmetic & SMT proofs (`unsat` intervals, boundary gaps, conflicting brackets, `L.` vs `R.`/`D.` drift) | **Full 76-code hybrid audit** (List Lexer + HTML Table Parser + CamemBERT + Z3) → **25 curated Lean 4 (`omega`) proofs** |
-| **L3** | Executable statutory rules & solver/proof checks | Runs statutes on facts; proves universal invariants, monotonicity, safety, and edge cases | **4 complete executable Lean 4 statutory systems** (*Code de la route*, *Code du travail*, *Code civil*, *Code pénal*) |
-| **L4** | Disputed facts, judgment & legal weight | Out of scope for compilers (courts, agencies, juries) | Explicitly out of scope; every finding notes whether administrative guidance silently patches the statutory text |
+| **L3** | Executable statutory rules & solver/proof checks | Runs statutes on facts; proves universal invariants, monotonicity, safety, and edge cases | **10 simplified executable Lean 4 baseline models** (§5), from the *Code de la route* to the *Code de la propriété intellectuelle* |
+| **L4** | Disputed facts, judgment & legal weight | Out of scope for compilers (courts, agencies, juries) | Explicitly out of scope; the findings describe the text only, not how administrations or courts apply it |
 
 ---
 
@@ -27,13 +27,14 @@ Streaming `Freemium_legi_global_20261108-140000.tar.gz` via [`src/ingest_legi.py
 
 - **Total active articles:** `160,019` (`52,107` `L.` / `LO.` legislative articles; `92,156` `R.` / `D.` regulatory articles; `15,756` unprefixed/annex/arrêté articles such as *Code civil*, *Code pénal*, *CGI*)
 - **Total articles containing HTML `<table>` schedules:** `2,249`
+- **Known gap:** the index keeps `ETAT = VIGUEUR` only, so it leaves out articles that are in force but already scheduled for repeal (`ETAT = ABROGE_DIFF`). On 8 November 2026 that is `5,343` more articles in force, `2,601` of them in the *Code de procédure pénale*, whose legislative part (art. 1 to 803-x) is scheduled for repeal and is therefore almost entirely missing. Counting by `DATE_DEBUT ≤ day < DATE_FIN` instead of by `ETAT` would include them.
 - **Largest codes:** *Code de la santé publique* (`13,552`), *Code du travail* (`11,479`), *Code rural et de la pêche maritime* (`9,736`), *Code des transports* (`9,178`), *Code de la sécurité sociale* (`7,338`), *Code de commerce* (`7,246`), *Code de l'environnement* (`7,232`), *CGCT* (`6,547`), *Code monétaire et financier* (`5,171`), *Code de l'éducation* (`5,017`).
 
 ---
 
 ## 3. L2 Pipeline Design & Parser Benchmark
 
-Pure regex fails on variable binding in legal prose; pure LLMs silently flip `<` vs `<=` or drop zeros at scale. We built and benchmarked a **3-extractor hybrid pipeline** where deterministic lexers own exact numbers/operators and **Hugging Face CamemBERT (`fr_dep_news_trf`)** owns syntactic attachment and semantic alignment:
+Pure regex fails on variable binding in legal prose, and we did not want a generative model normalizing `<` vs `<=` without a benchmark to measure how often it gets them wrong. We built and benchmarked a **3-extractor hybrid pipeline** where deterministic lexers own exact numbers/operators and **Hugging Face CamemBERT (`fr_dep_news_trf`)** owns syntactic attachment and semantic alignment:
 
 | Extractor | Target Surface | Runtime | Stage 1 Candidates | Post-Filter / Z3 | Key Finding / Lesson |
 |---|---|---:|---:|---:|---|
@@ -93,14 +94,14 @@ Across all `64,805` `(L., R./D.)` pairs, **0 true statute-vs-decree contradictio
 | # | Code & Articles | Légifrance (L0) | Witness | Discrepancy |
 |---:|---|---|---|---|
 | 23 | **Code des transports**, `L. 3123-1` vs `R. 3120-6` *(Aug 2026)* | [L. 3123-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039784429) · [R. 3120-6](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054659832) | `y = 3 ans` | Statute requires license seniority `≥ 3 ans` (*au moins trois ans*); decree cites `L. 3123-1` in the same sentence yet requires `> 3 ans` (*plus de trois ans*) for `R. 3120-8-1` equivalence applicants |
-| 24 | **Code de l'énergie**, `L. 233-1` vs `D. 221-15-2` *(Jan 2026)* | [L. 233-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051520105) · [D. 221-15-2](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053222017) | `roi = 5 ans` | Statute covers efficiency measures with ROI `< 5 ans`; decree citing `L. 233-1` mandates measures with ROI `≤ 5 ans` |
+| 24 | **Code de l'énergie**, `L. 233-1` vs `D. 221-15-2` *(Jan 2026)* | [L. 233-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051560819) · [D. 221-15-2](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053222017) | `roi = 5 ans` | Statute covers efficiency measures with ROI `< 5 ans`; decree citing `L. 233-1` mandates measures with ROI `≤ 5 ans` |
 | 25 | **CGCT**, `L. 2223-1` vs `R. 2223-1` *(threshold asymmetry)* | [L. 2223-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019983164) · [R. 2223-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023512831) | `pop = 2 000` | `L. 2223-1` al. 1 imposes a *site cinéraire* at `≥ 2 000 habitants`, while `R. 2223-1` defines *"commune urbaine"* for al. 2 as `> 2 000 habitants` |
 
 ---
 
-## 5. Level 3: Four Complete Executable French Statutory Systems in Lean 4
+## 5. Level 3: Ten Simplified Executable French Statutory Models in Lean 4
 
-To show what **true L3 compilation** looks like beyond L2 auditing, we compiled four self-contained French statutory systems directly from active `LEGI` text into executable Lean 4 with universal proofs (`0 errors`, `0 warnings`, `0 sorry`):
+To show what **L3 compilation** looks like beyond L2 auditing, we hand-compiled ten simplified baseline models of French statutory systems from active `LEGI` text into executable Lean 4 with universal proofs (`0 errors`, `0 warnings`, `0 sorry`). Each model covers the core rules named below and leaves out exceptions, as its docstrings say; a green build checks the models' internal consistency, not their faithfulness to the statute:
 
 1. ***Code de la route* — Le Permis à points** ([`lean/FrLaw/PermisAPoints.lean`](lean/FrLaw/PermisAPoints.lean) · `L. 223-1`–`L. 223-6`, `R. 223-1`–`R. 223-8`)
    - **Universal proofs:** `trace_preserves_bounds` (`0 ≤ points ≤ ceiling ≤ 12` over *any* event trace), `invalidation_is_absorbing`, `simultaneous_cap_protects_full_driver` (12-pt driver always retains `≥ 4` pts after any simultaneous cumul).
@@ -121,7 +122,7 @@ To show what **true L3 compilation** looks like beyond L2 auditing, we compiled 
 8. ***Code civil* — Réserve héréditaire & Quotité disponible** ([`lean/FrLaw/Succession.lean`](lean/FrLaw/Succession.lean) · `Art. 913`, `914-1`)
    - **Universal proofs:** `estate_conserved` (`réserve + quotité = 12/12` for all family sizes), `quotite_at_least_quarter`, `reserve_monotone_in_children`, and `children_displace_spouse_reserve`.
 9. ***Code de procédure pénale* — Prescription & Garde à vue** ([`lean/FrLaw/ProcedurePenale.lean`](lean/FrLaw/ProcedurePenale.lean) · `Art. 7`–`9`, `63`, `706-88`)
-   - **Universal proofs (baseline model, excluding interruption/suspension & `Art. 7` al. 4 rolling extension):** `prescription_strict_hierarchy` (`1 < 6 < 20 < 30` yrs), `minor_victim_baseline_expires_at_48` (baseline clock starts at majority for any minor victim `< 18`), `garde_a_vue_strict_ladder` (`24h < 48h < 96h < 144h`), and `garde_a_vue_bounded_by_144`.
+   - **Universal proofs (baseline model, excluding interruption/suspension & `Art. 7` al. 3 rolling extension):** `prescription_strict_hierarchy` (`1 < 6 < 20 < 30` yrs), `minor_victim_baseline_expires_at_48` (baseline clock starts at majority for any minor victim `< 18`), `garde_a_vue_strict_ladder` (`24h < 48h < 96h < 144h`), and `garde_a_vue_bounded_by_144`.
 10. ***Code de la propriété intellectuelle* — Durée du droit d'auteur** ([`lean/FrLaw/DroitAuteur.lean`](lean/FrLaw/DroitAuteur.lean) · `Art. L. 123-1`–`L. 123-4`)
     - **Universal proofs & quirk:** `collaborative_ge_any_coauthor` (proven by list induction over co-authors), and `posthumous_late_disclosure_revives_25yr` (disclosing a posthumous work 1 year *after* the 70-year term expires triggers a fresh 25-year monopoly ending at `deathYear + 96` vs `deathYear + 70`).
 
@@ -130,7 +131,7 @@ To show what **true L3 compilation** looks like beyond L2 auditing, we compiled 
 ## 6. Reproducing Everything
 
 ```bash
-# 1. Verify all Lean 4 proofs (L2 single-article + L2 cross-article + 4 L3 systems)
+# 1. Verify all Lean 4 proofs (L2 single-article + L2 cross-article + 10 L3 models)
 cd lean && lake build
 
 # 2. Reproduce full Python + CamemBERT + Z3 pipeline from DILA LEGI open data
@@ -140,4 +141,10 @@ curl -L -o data/legi_global.tar.gz https://echanges.dila.gouv.fr/OPENDATA/LEGI/F
 .venv/bin/python src/table_parser.py
 .venv/bin/python src/hybrid_camembert.py
 .venv/bin/python src/cross_article_lr_v2.py
+
+# 3. Regression test over history: rerun the table check on every past version
+#    of every table-bearing article and report the alarms each edit introduced
+.venv/bin/python src/history_check.py --strict
 ```
+
+On the 8 November 2026 archive, `history_check.py` reads 9,737 versions of 3,171 articles and 6,566 replacements of one version by the next. The table check raises two new alarms, both from décret n° 2026-380 (`R. 5216-1` and `R. 5215-2-1` of the CGCT); 22 alarms are present from the article's creation and are not introduced by an edit. Only 372 replacements have brackets the parser can read on both sides. With `--strict`, every integer boundary between rows is tested: this also finds the exact-`100 000` hole in the same decree (including `R. 5214-1`), along with 15 false alarms from tables the parser misreads (CGI 777, 1011 bis, 1012 ter; CIBS L421-62, L421-64; CPCMR D16-1).

@@ -79,7 +79,7 @@ Across the 76 Codes, we curated **22 verified single-article boundary omissions 
    - `R. 6152-82` is a single 20-word sentence: *"Toute durée de service **supérieure à six mois** est comptée pour un an et toute durée de service **inférieure à six mois** n'est pas prise en compte."* Exact **6 months** is undefined.
 3. **Conflicting judicial-administrator fees (`Code de commerce Art. A. 663-21`):** The fee table charges **`28,22 €`** for `De 40 à 150` and **`47,03 €`** for `Supérieur ou égal à 150`. At exact `150 €`, two conflicting rows match.
 4. **The 10,000 € FPIC gap (`CGCT Art. R. 2336-3` & `R. 2336-6`, since 2013):** `1°` *inférieur à 10 000 euros* (lump sum) vs. `2°` *supérieur à 10 000 euros* (monthly). Exact `10 000 €` is omitted.
-5. **A 2D fishing-vessel bug (`Code des transports Art. R. 5521-8`):** Section II covers boats `< 24 m` **and** `< 3 jours en mer`; Section III covers boats `≥ 24 m` **or** `> 3 jours en mer`. The drafter remembered *"égale ou supérieure à"* for 24 meters and forgot it for 3 days in the same sentence.
+5. **A 2D fishing-vessel bug (`Code des transports Art. R. 5521-8`):** Section III extends the certificate differently for boats `≥ 24 m` **or** `> 3 jours en mer` and for boats `< 24 m` **and** `< 3 jours en mer`. The drafter remembered *"égale ou supérieure à"* for 24 meters and forgot it for 3 days in the same sentence.
 
 ### The Minor / Drafting-Quirk Ones
 Honesty matters here too: several of our 22 verified omissions have little or no practical impact in real life, even though the literal text has a mathematical gap:
@@ -116,7 +116,7 @@ To contrast automated L2 auditing with **L3**, we hand-compiled **10 simplified 
 4. ***Code pénal* — Récidive légale (`Recidive.lean`):** Proved that strict `1 < y < 10` in `Art. 132-9` al. 2 excludes 1-year *délits* from general post-crime recidivism.
 5. ***Code de commerce* — Taille d'entreprise & Commissaire aux comptes (`TailleEntreprise.lean`):** Proved that under the March 2024 thresholds (`D. 123-200` vs. `D. 221-5`), a firm with `6M €` balance sheet, `12M €` turnover, and `30` employees is legally a *"petite entreprise"* yet still required to appoint a statutory auditor.
 6. ***Code de la consommation* — Rétractation (`Retractation.lean`):** Proved that supplying omitted pre-contractual info on day `375` of the 12-month extension (`L. 221-20` al. 2) yields `375 + 14 = 389` days, extending the withdrawal deadline past the `379`-day cap.
-7. ***Code électoral* (`ScrutinMunicipal.lean`)**, ***Code de procédure pénale* (`ProcedurePenale.lean`)** *(baseline limitation rules, excluding interruption/suspension and the `Art. 7` al. 4 rolling extension / prescription glissante)*, and ***Code de la propriété intellectuelle* (`DroitAuteur.lean`)** (list-induction proof that collaborative works never expire before the last co-author's 70-year term, plus the 25-year posthumous copyright revival).
+7. ***Code électoral* (`ScrutinMunicipal.lean`)**, ***Code de procédure pénale* (`ProcedurePenale.lean`)** *(baseline limitation rules, excluding interruption/suspension and the `Art. 7` al. 3 rolling extension / prescription glissante)*, and ***Code de la propriété intellectuelle* (`DroitAuteur.lean`)** (list-induction proof that collaborative works never expire before the last co-author's 70-year term, plus the 25-year posthumous copyright revival).
 
 ---
 

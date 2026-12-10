@@ -1,0 +1,179 @@
+{
+ "table_check": {
+  "versions": 9737,
+  "articles": 3171,
+  "replacements": 6566,
+  "new": [
+   {
+    "code": "Code général des collectivités territoriales",
+    "num": "R5215-2-1",
+    "since": "2026-05-20",
+    "id": "LEGIARTI000054112152",
+    "span": "x = 49001 uncovered between 'De 20 000 à 49 000' and 'De 50 000 à 99 999'"
+   },
+   {
+    "code": "Code général des collectivités territoriales",
+    "num": "R5216-1",
+    "since": "2026-05-20",
+    "id": "LEGIARTI000054112145",
+    "span": "x = 49001 uncovered between 'De 20 000 à 49 000' and 'De 50 000 à 99 999'"
+   }
+  ],
+  "born": [
+   {
+    "code": "Code de commerce",
+    "num": "A663-21",
+    "since": "2016-05-31",
+    "id": "LEGIARTI000032609641",
+    "span": "x = 150 matches both 'De 40 à 150' (28,50) and 'Supérieur ou égal à 150' (47,50)"
+   },
+   {
+    "code": "Code général des impôts, annexe IV, CGIANIV.",
+    "num": "29 A",
+    "since": "2010-11-17",
+    "id": "LEGIARTI000023103036",
+    "span": "x = 1006 uncovered between '1001 à 1005' and '1007 à 1008'"
+   },
+   {
+    "code": "Code général des impôts, annexe IV, CGIANIV.",
+    "num": "29 A",
+    "since": "2010-11-17",
+    "id": "LEGIARTI000023103036",
+    "span": "x = 1009 uncovered between '1007 à 1008' and '1201 à 1207'"
+   },
+   {
+    "code": "Code général des impôts, CGI.",
+    "num": "204 H",
+    "since": "2018-12-31",
+    "id": "LEGIARTI000038122085",
+    "span": "x = 1569 matches both 'Jusqu'à 1 569 €' (0 %) and 'De 1 569 € à 1 663 €' (0,5 %)"
+   },
+   {
+    "code": "Code général des impôts, CGI.",
+    "num": "204 H",
+    "since": "2018-12-31",
+    "id": "LEGIARTI000038122085",
+    "span": "x = 1680 matches both 'Jusqu'à 1 680 €' (0 %) and 'De 1 680 € à 1 786 €' (0,5 %)"
+   },
+   {
+    "code": "Code général des impôts, CGI.",
+    "num": "302 bis KD",
+    "since": "2009-01-01",
+    "id": "LEGIARTI000020052264",
+    "span": "Unsatisfiable table row: 'De 75 735 001 à 54 882 000'"
+   },
+   {
+    "code": "Code des pensions civiles et militaires de retraite",
+    "num": "D16-1",
+    "since": "2023-09-01",
+    "id": "LEGIARTI000047634518",
+    "span": "Unsatisfiable table row: '61 ans et 9 mois'"
+   },
+   {
+    "code": "Code des assurances",
+    "num": "Annexe art. A344-3 (suite 2)",
+    "since": "1993-08-05",
+    "id": "LEGIARTI000019112698",
+    "span": "x = 23 uncovered between '21 et 22' and '25 et 26'"
+   },
+   {
+    "code": "Code de la sécurité sociale.",
+    "num": "Annexe (1) à l'art. A931-11-11",
+    "since": "1999-01-01",
+    "id": "LEGIARTI000006734894",
+    "span": "x = 23 uncovered between '21 et 22' and '25 et 26'"
+   },
+   {
+    "code": "Code de la sécurité sociale.",
+    "num": "Annexe (2) à l'art. A931-11-11",
+    "since": "1999-01-01",
+    "id": "LEGIARTI000019275524",
+    "span": "Unsatisfiable table row: '6495 et 6492'"
+   },
+   {
+    "code": "Code de l'action sociale et des familles",
+    "num": "R214-10-3",
+    "since": "2025-07-23",
+    "id": "LEGIARTI000051936151",
+    "span": "x = 701 uncovered between '< 700 €' and '≥ 900 € et < 1 200 €'"
+   },
+   {
+    "code": "Code des pensions militaires d'invalidité et des victimes de guerre.",
+    "num": "Annexe 2",
+    "since": "2017-01-01",
+    "id": "LEGIARTI000033821256",
+    "span": "x = 51 uncovered between '40 à 50' and '60 à 70'"
+   },
+   {
+    "code": "Code des pensions militaires d'invalidité et des victimes de guerre.",
+    "num": "Annexe 2 (suite)",
+    "since": "2017-01-01",
+    "id": "LEGIARTI000033823655",
+    "span": "x = 71 uncovered between '40 à 50' and '80 à 100'"
+   },
+   {
+    "code": "Code de la santé publique",
+    "num": "Annexe 11-2 (suite 1)",
+    "since": "2003-05-27",
+    "id": "LEGIARTI000020670599",
+    "span": "x = 5 matches both 'jusqu'à 5 %' (- unilatérale) and '5 à 12 %' (- bilatérale)"
+   },
+   {
+    "code": "Code de la santé publique",
+    "num": "Annexe 11-2 (suite 2)",
+    "since": "2003-05-27",
+    "id": "LEGIARTI000020670604",
+    "span": "x = 3 matches both 'jusqu'à 3 %' (Raideur flexion-extension hors secteur utile) and '3 à 8 %' (Raideur combinée dans le secteur utile, flexion-extension, inclinaisons latérales \n (sans atteinte de la prono-supination))"
+   },
+   {
+    "code": "Code de la santé publique",
+    "num": "Annexe 11-2 (suite 2)",
+    "since": "2003-05-27",
+    "id": "LEGIARTI000020670604",
+    "span": "x = 2 matches both 'jusqu'à 2 %' (Raideur flexion-extension hors secteur utile) and '2 à 6 %' (Raideur combinée dans le secteur utile, flexion-extension, inclinaisons latérales \n (sans atteinte de la prono-supination))"
+   },
+   {
+    "code": "Code de la santé publique",
+    "num": "Annexe 11-2 (suite 2)",
+    "since": "2003-05-27",
+    "id": "LEGIARTI000020670604",
+    "span": "x = 16 uncovered between '8 à 15 %' and '20 à 25 %'"
+   },
+   {
+    "code": "Code de la santé publique",
+    "num": "Annexe 11-2 (suite 3)",
+    "since": "2003-05-27",
+    "id": "LEGIARTI000020670608",
+    "span": "x = 16 uncovered between '10 à 15 %' and '20 à 30 %'"
+   },
+   {
+    "code": "Code minier (nouveau)",
+    "num": "L132-16",
+    "since": "2011-03-01",
+    "id": "LEGIARTI000023504328",
+    "span": "x = 300 uncovered between 'Inférieure à 300' and 'Supérieure à 300'"
+   },
+   {
+    "code": "Code des impositions sur les biens et services",
+    "num": "L453-20",
+    "since": "2024-01-01",
+    "id": "LEGIARTI000048626123",
+    "span": "x = 10 uncovered between 'Inférieure à 10' and 'Supérieure à 10 et inférieure ou égale à 250'"
+   },
+   {
+    "code": "Code des impositions sur les biens et services",
+    "num": "A471-66",
+    "since": "2025-01-01",
+    "id": "LEGIARTI000049804718",
+    "span": "x = 100 matches both 'Jusqu'à 100' (0,033 %) and 'De 100 à 200' (0,013 %)"
+   },
+   {
+    "code": "Code général de la fonction publique",
+    "num": "D132-40",
+    "since": "2025-02-01",
+    "id": "LEGIARTI000050546621",
+    "span": "x = 10 uncovered between 'Inférieur à 10' and 'Supérieur à 10'"
+   }
+  ]
+ }
+}
