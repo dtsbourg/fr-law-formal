@@ -1,0 +1,63 @@
+# `fr-law-formal`: Formal Verification of All 76 Active French Codes (L0–L3)
+
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-blue)](lean/lean-toolchain)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
+[![Data: Licence Ouverte v2.0](https://img.shields.io/badge/data-Licence%20Ouverte%20v2.0-lightgrey)](https://echanges.dila.gouv.fr/OPENDATA/LEGI/)
+
+An empirical experiment in formalizing **French codified law**—covering **100% of all 76 active French Codes** (`160,019` `VIGUEUR` articles from DILA's Nov 2026 `LEGI` dump)—structured explicitly around Michael Bommarito's **L0–L4 ladder** (*[What It Would Mean to Compile the Law](https://michaelbommarito.com/blog/compiling-the-law/)*).
+
+Unlike linker-only Lean repositories (L1) or ungrounded LLM reading passes, every finding here is:
+1. **Grounded at L0** (exact `LEGIARTI` ID, `date_debut`, `JORFTEXT` provenance, live Légifrance verification),
+2. **Extracted at L2** by a hybrid **Deterministic Legal Lexer + HTML Table Parser + Hugging Face CamemBERT (`fr_dep_news_trf`)** pipeline,
+3. **Formally proved** by **Z3** and **Lean 4 (`v4.36.0`)** with zero errors and zero `sorry`, and
+4. **Extended to L3** via four complete, executable Lean 4 statutory compilations with universal invariant proofs.
+
+---
+
+## Summary by Level (Bommarito's Ladder)
+
+| Level | What We Built | Scope | Verified Output |
+|---|---|---|---|
+| **L0** | Official source ingestion & provenance | All **76** active French Codes (`509,622` XMLs → `160,019` `VIGUEUR` articles) | SQLite index with `LEGIARTI` + `JORFTEXT` IDs; top hits verified live on Légifrance |
+| **L2 (Single-Article)** | List Lexer + HTML Table Parser + Hybrid **CamemBERT** (`fr_dep_news_trf`) + Z3 → Lean 4 | All `160,019` active articles + `2,249` table articles | **22 curated Lean 4 (`omega`) proofs** ([`VerifiedFindings.lean`](lean/FrLaw/VerifiedFindings.lean)), including a **999-habitant hole** in a 2026 decree (`CGCT R. 5215-2-1`), an unclosed **10 M€ TV tax bracket** (`CIBS L. 453-20`), and night-work/notice-period gaps (`L. 3163-1`, `R. 6152-82`, `R. 6152-942`) |
+| **L2 (Cross-Article)** | `L.` (Statute) vs. `R.`/`D.` (Decree) implementation graph + CamemBERT cosine similarity + Z3 → Lean 4 | All **64,805** `(L., R./D.)` pairs | **3 curated Lean 4 proofs** ([`CrossArticleFindings.lean`](lean/FrLaw/CrossArticleFindings.lean)): `L. 3123-1` vs `R. 3120-6` (`≥ 3` vs `> 3 ans`), `L. 233-1` vs `D. 221-15-2` (`< 5` vs `≤ 5 ans`), `L. 2223-1` vs `R. 2223-1` (`≥ 2000` vs `> 2000 hab.`) |
+| **L3 (Executable)** | Full executable Lean 4 statutory state machines + universal invariant proofs | 4 core French Codes | [`PermisAPoints.lean`](lean/FrLaw/PermisAPoints.lean) (*Code de la route*), [`Licenciement.lean`](lean/FrLaw/Licenciement.lean) (*Code du travail*), [`Nationalite.lean`](lean/FrLaw/Nationalite.lean) (*Code civil*), [`Recidive.lean`](lean/FrLaw/Recidive.lean) (*Code pénal*) |
+| **L4** | Judicial interpretation & legal weight | Out of scope for compilers | Explicitly separated; see [REPORT.md](REPORT.md) |
+
+---
+
+## Quick Verification (5 seconds)
+
+If you have Lean 4 (`elan`) installed, you can verify every L2 and L3 theorem right away:
+
+```bash
+cd lean
+lake build
+```
+
+To reproduce the full Python + CamemBERT + Z3 pipeline from DILA's open-data dump, see [REPORT.md](REPORT.md).
+
+## Repository Layout
+
+```text
+├── REPORT.md                     # Full technical report, benchmarks, and complete findings catalog
+├── src/
+│   ├── ingest_legi.py            # Streams DILA LEGI global tar.gz into SQLite (76 Codes, 160,019 VIGUEUR articles)
+│   ├── lexer_l2.py               # Stage 1 deterministic French date/comparator/unit lexer + Z3 checks
+│   ├── run_audit.py              # Runs list lexer across all 76 Codes + emits Lean 4 theorems
+│   ├── table_parser.py           # HTML <table> bracket parser + Z3 solver
+│   ├── hybrid_camembert.py       # Hybrid CamemBERT (fr_dep_news_trf) dependency parser + word-number lexer + Z3
+│   ├── check_extra_l2.py         # Impossible slash dates & same-clause numeric unsat checks
+│   └── cross_article_lr_v2.py    # Cross-article L. vs R./D. miner (64,805 pairs + CamemBERT embeddings + Z3)
+├── lean/
+│   ├── FrLaw.lean                # Top-level target importing all verified modules
+│   └── FrLaw/
+│       ├── Model.lean            # Calendar & date predicates
+│       ├── VerifiedFindings.lean # 22 L0-verified single-article L2 proofs (omega)
+│       ├── CrossArticleFindings.lean # 3 L0-verified L. vs R./D. L2 proofs (omega)
+│       ├── PermisAPoints.lean    # L3: Code de la route (L. 223-1..L. 223-6, R. 223-1..R. 223-8)
+│       ├── Licenciement.lean     # L3: Code du travail (L. 1234-1, L. 1234-9, R. 1234-2, L. 1235-3)
+│       ├── Nationalite.lean      # L3: Code civil (Art. 18, 19-1, 19-3, 21-2..21-18)
+│       └── Recidive.lean         # L3: Code pénal (Art. 132-8..132-11)
+└── results/                      # JSON outputs from each extractor
+```

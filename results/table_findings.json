@@ -1,0 +1,1101 @@
+[
+  {
+    "kind": "table_overlap",
+    "article_id": "LEGIARTI000041684942",
+    "code_name": "Code de commerce",
+    "article_num": "A663-21",
+    "table_idx": 0,
+    "col_idx": 0,
+    "header": "MONTANT DE LA CRÉANCE EN €",
+    "span": "x = 150 matches both 'De 40 à 150' (28,22 €) and 'Supérieur ou égal à 150' (47,03 €)",
+    "rows": [
+      "[1] De 40 à 150 => 28,22 €",
+      "[2] Supérieur ou égal à 150 => 47,03 €"
+    ],
+    "details": {
+      "overlap_value": 150,
+      "row_a": [
+        [
+          ">=",
+          40
+        ],
+        [
+          "<=",
+          150
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          150
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_gap",
+    "article_id": "LEGIARTI000023103036",
+    "code_name": "Code général des impôts, annexe IV, CGIANIV.",
+    "article_num": "29 A",
+    "table_idx": 0,
+    "col_idx": 0,
+    "header": "CODE N.C.",
+    "span": "x = 1006 uncovered between '1001 à 1005' and '1007 à 1008'",
+    "rows": [
+      "[12] 1001 à 1005 => Céréales.",
+      "[14] 1007 à 1008 => ",
+      "[15] 1201 à 1207 => Graines et fruits oléagineux.",
+      "[19] 1201 à 1207 => Graines et semences (y compris les graines de soya).",
+      "[35] 1507 à 1515 => Graisses et huiles végétales et leurs fractions, brutes, raffinées, mais non chimiquement modifiées."
+    ],
+    "details": {
+      "gap_value": 1006,
+      "row_a": [
+        [
+          ">=",
+          1001
+        ],
+        [
+          "<=",
+          1005
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          1007
+        ],
+        [
+          "<=",
+          1008
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_gap",
+    "article_id": "LEGIARTI000023103036",
+    "code_name": "Code général des impôts, annexe IV, CGIANIV.",
+    "article_num": "29 A",
+    "table_idx": 0,
+    "col_idx": 0,
+    "header": "CODE N.C.",
+    "span": "x = 1009 uncovered between '1007 à 1008' and '1201 à 1207'",
+    "rows": [
+      "[12] 1001 à 1005 => Céréales.",
+      "[14] 1007 à 1008 => ",
+      "[15] 1201 à 1207 => Graines et fruits oléagineux.",
+      "[19] 1201 à 1207 => Graines et semences (y compris les graines de soya).",
+      "[35] 1507 à 1515 => Graisses et huiles végétales et leurs fractions, brutes, raffinées, mais non chimiquement modifiées."
+    ],
+    "details": {
+      "gap_value": 1009,
+      "row_a": [
+        [
+          ">=",
+          1007
+        ],
+        [
+          "<=",
+          1008
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          1201
+        ],
+        [
+          "<=",
+          1207
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_unsat_row",
+    "article_id": "LEGIARTI000054059616",
+    "code_name": "Code des pensions civiles et militaires de retraite",
+    "article_num": "D16-1",
+    "table_idx": 0,
+    "col_idx": 0,
+    "header": "Date de naissance",
+    "span": "Unsatisfiable table row: '60 ans et 3 mois'",
+    "rows": [
+      "[9] 60 ans et 3 mois => 20 ans",
+      "[12] 60 ans et 6 mois => 20 ans",
+      "[15] 60 ans et 9 mois => 20 ans",
+      "[19] 60 ans et 8 mois => 20 ans",
+      "[23] 60 ans et 9 mois => 20 ans",
+      "[31] 61 ans et 3 mois => 20 ans",
+      "[35] 61 ans et 6 mois => 20 ans",
+      "[39] 61 ans et 9 mois => 20 ans"
+    ],
+    "details": {
+      "bounds": [
+        [
+          ">=",
+          60
+        ],
+        [
+          "<=",
+          3
+        ]
+      ],
+      "raw": "60 ans et 3 mois"
+    }
+  },
+  {
+    "kind": "table_unsat_row",
+    "article_id": "LEGIARTI000054059616",
+    "code_name": "Code des pensions civiles et militaires de retraite",
+    "article_num": "D16-1",
+    "table_idx": 0,
+    "col_idx": 0,
+    "header": "Date de naissance",
+    "span": "Unsatisfiable table row: '60 ans et 6 mois'",
+    "rows": [
+      "[9] 60 ans et 3 mois => 20 ans",
+      "[12] 60 ans et 6 mois => 20 ans",
+      "[15] 60 ans et 9 mois => 20 ans",
+      "[19] 60 ans et 8 mois => 20 ans",
+      "[23] 60 ans et 9 mois => 20 ans",
+      "[31] 61 ans et 3 mois => 20 ans",
+      "[35] 61 ans et 6 mois => 20 ans",
+      "[39] 61 ans et 9 mois => 20 ans"
+    ],
+    "details": {
+      "bounds": [
+        [
+          ">=",
+          60
+        ],
+        [
+          "<=",
+          6
+        ]
+      ],
+      "raw": "60 ans et 6 mois"
+    }
+  },
+  {
+    "kind": "table_unsat_row",
+    "article_id": "LEGIARTI000054059616",
+    "code_name": "Code des pensions civiles et militaires de retraite",
+    "article_num": "D16-1",
+    "table_idx": 0,
+    "col_idx": 0,
+    "header": "Date de naissance",
+    "span": "Unsatisfiable table row: '60 ans et 9 mois'",
+    "rows": [
+      "[9] 60 ans et 3 mois => 20 ans",
+      "[12] 60 ans et 6 mois => 20 ans",
+      "[15] 60 ans et 9 mois => 20 ans",
+      "[19] 60 ans et 8 mois => 20 ans",
+      "[23] 60 ans et 9 mois => 20 ans",
+      "[31] 61 ans et 3 mois => 20 ans",
+      "[35] 61 ans et 6 mois => 20 ans",
+      "[39] 61 ans et 9 mois => 20 ans"
+    ],
+    "details": {
+      "bounds": [
+        [
+          ">=",
+          60
+        ],
+        [
+          "<=",
+          9
+        ]
+      ],
+      "raw": "60 ans et 9 mois"
+    }
+  },
+  {
+    "kind": "table_unsat_row",
+    "article_id": "LEGIARTI000054059616",
+    "code_name": "Code des pensions civiles et militaires de retraite",
+    "article_num": "D16-1",
+    "table_idx": 0,
+    "col_idx": 0,
+    "header": "Date de naissance",
+    "span": "Unsatisfiable table row: '60 ans et 8 mois'",
+    "rows": [
+      "[9] 60 ans et 3 mois => 20 ans",
+      "[12] 60 ans et 6 mois => 20 ans",
+      "[15] 60 ans et 9 mois => 20 ans",
+      "[19] 60 ans et 8 mois => 20 ans",
+      "[23] 60 ans et 9 mois => 20 ans",
+      "[31] 61 ans et 3 mois => 20 ans",
+      "[35] 61 ans et 6 mois => 20 ans",
+      "[39] 61 ans et 9 mois => 20 ans"
+    ],
+    "details": {
+      "bounds": [
+        [
+          ">=",
+          60
+        ],
+        [
+          "<=",
+          8
+        ]
+      ],
+      "raw": "60 ans et 8 mois"
+    }
+  },
+  {
+    "kind": "table_unsat_row",
+    "article_id": "LEGIARTI000054059616",
+    "code_name": "Code des pensions civiles et militaires de retraite",
+    "article_num": "D16-1",
+    "table_idx": 0,
+    "col_idx": 0,
+    "header": "Date de naissance",
+    "span": "Unsatisfiable table row: '60 ans et 9 mois'",
+    "rows": [
+      "[9] 60 ans et 3 mois => 20 ans",
+      "[12] 60 ans et 6 mois => 20 ans",
+      "[15] 60 ans et 9 mois => 20 ans",
+      "[19] 60 ans et 8 mois => 20 ans",
+      "[23] 60 ans et 9 mois => 20 ans",
+      "[31] 61 ans et 3 mois => 20 ans",
+      "[35] 61 ans et 6 mois => 20 ans",
+      "[39] 61 ans et 9 mois => 20 ans"
+    ],
+    "details": {
+      "bounds": [
+        [
+          ">=",
+          60
+        ],
+        [
+          "<=",
+          9
+        ]
+      ],
+      "raw": "60 ans et 9 mois"
+    }
+  },
+  {
+    "kind": "table_unsat_row",
+    "article_id": "LEGIARTI000054059616",
+    "code_name": "Code des pensions civiles et militaires de retraite",
+    "article_num": "D16-1",
+    "table_idx": 0,
+    "col_idx": 0,
+    "header": "Date de naissance",
+    "span": "Unsatisfiable table row: '61 ans et 3 mois'",
+    "rows": [
+      "[9] 60 ans et 3 mois => 20 ans",
+      "[12] 60 ans et 6 mois => 20 ans",
+      "[15] 60 ans et 9 mois => 20 ans",
+      "[19] 60 ans et 8 mois => 20 ans",
+      "[23] 60 ans et 9 mois => 20 ans",
+      "[31] 61 ans et 3 mois => 20 ans",
+      "[35] 61 ans et 6 mois => 20 ans",
+      "[39] 61 ans et 9 mois => 20 ans"
+    ],
+    "details": {
+      "bounds": [
+        [
+          ">=",
+          61
+        ],
+        [
+          "<=",
+          3
+        ]
+      ],
+      "raw": "61 ans et 3 mois"
+    }
+  },
+  {
+    "kind": "table_unsat_row",
+    "article_id": "LEGIARTI000054059616",
+    "code_name": "Code des pensions civiles et militaires de retraite",
+    "article_num": "D16-1",
+    "table_idx": 0,
+    "col_idx": 0,
+    "header": "Date de naissance",
+    "span": "Unsatisfiable table row: '61 ans et 6 mois'",
+    "rows": [
+      "[9] 60 ans et 3 mois => 20 ans",
+      "[12] 60 ans et 6 mois => 20 ans",
+      "[15] 60 ans et 9 mois => 20 ans",
+      "[19] 60 ans et 8 mois => 20 ans",
+      "[23] 60 ans et 9 mois => 20 ans",
+      "[31] 61 ans et 3 mois => 20 ans",
+      "[35] 61 ans et 6 mois => 20 ans",
+      "[39] 61 ans et 9 mois => 20 ans"
+    ],
+    "details": {
+      "bounds": [
+        [
+          ">=",
+          61
+        ],
+        [
+          "<=",
+          6
+        ]
+      ],
+      "raw": "61 ans et 6 mois"
+    }
+  },
+  {
+    "kind": "table_unsat_row",
+    "article_id": "LEGIARTI000054059616",
+    "code_name": "Code des pensions civiles et militaires de retraite",
+    "article_num": "D16-1",
+    "table_idx": 0,
+    "col_idx": 0,
+    "header": "Date de naissance",
+    "span": "Unsatisfiable table row: '61 ans et 9 mois'",
+    "rows": [
+      "[9] 60 ans et 3 mois => 20 ans",
+      "[12] 60 ans et 6 mois => 20 ans",
+      "[15] 60 ans et 9 mois => 20 ans",
+      "[19] 60 ans et 8 mois => 20 ans",
+      "[23] 60 ans et 9 mois => 20 ans",
+      "[31] 61 ans et 3 mois => 20 ans",
+      "[35] 61 ans et 6 mois => 20 ans",
+      "[39] 61 ans et 9 mois => 20 ans"
+    ],
+    "details": {
+      "bounds": [
+        [
+          ">=",
+          61
+        ],
+        [
+          "<=",
+          9
+        ]
+      ],
+      "raw": "61 ans et 9 mois"
+    }
+  },
+  {
+    "kind": "table_gap",
+    "article_id": "LEGIARTI000054112152",
+    "code_name": "Code général des collectivités territoriales",
+    "article_num": "R5215-2-1",
+    "table_idx": 0,
+    "col_idx": 0,
+    "header": "Population",
+    "span": "x = 49001 uncovered between 'De 20 000 à 49 000' and 'De 50 000 à 99 999'",
+    "rows": [
+      "[1] De 20 000 à 49 000 => 90",
+      "[2] De 50 000 à 99 999 => 110",
+      "[3] Plus de 100 000 => 145"
+    ],
+    "details": {
+      "gap_value": 49001,
+      "row_a": [
+        [
+          ">=",
+          20000
+        ],
+        [
+          "<=",
+          49000
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          50000
+        ],
+        [
+          "<=",
+          99999
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_gap",
+    "article_id": "LEGIARTI000054112152",
+    "code_name": "Code général des collectivités territoriales",
+    "article_num": "R5215-2-1",
+    "table_idx": 1,
+    "col_idx": 0,
+    "header": "Population",
+    "span": "x = 49001 uncovered between 'De 20 000 à 49 000' and 'De 50 000 à 99 999'",
+    "rows": [
+      "[1] De 20 000 à 49 000 => 33",
+      "[2] De 50 000 à 99 999 => 44",
+      "[3] De 100 000 à 199 999 => 66",
+      "[4] Plus de 200 000 => 72,50"
+    ],
+    "details": {
+      "gap_value": 49001,
+      "row_a": [
+        [
+          ">=",
+          20000
+        ],
+        [
+          "<=",
+          49000
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          50000
+        ],
+        [
+          "<=",
+          99999
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_gap",
+    "article_id": "LEGIARTI000054112145",
+    "code_name": "Code général des collectivités territoriales",
+    "article_num": "R5216-1",
+    "table_idx": 0,
+    "col_idx": 0,
+    "header": "Population",
+    "span": "x = 49001 uncovered between 'De 20 000 à 49 000' and 'De 50 000 à 99 999'",
+    "rows": [
+      "[1] De 20 000 à 49 000 => 90",
+      "[2] De 50 000 à 99 999 => 110",
+      "[3] Plus de 100 000 => 145"
+    ],
+    "details": {
+      "gap_value": 49001,
+      "row_a": [
+        [
+          ">=",
+          20000
+        ],
+        [
+          "<=",
+          49000
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          50000
+        ],
+        [
+          "<=",
+          99999
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_gap",
+    "article_id": "LEGIARTI000054112145",
+    "code_name": "Code général des collectivités territoriales",
+    "article_num": "R5216-1",
+    "table_idx": 1,
+    "col_idx": 0,
+    "header": "Population",
+    "span": "x = 49001 uncovered between 'De 20 000 à 49 000' and 'De 50 000 à 99 999'",
+    "rows": [
+      "[1] De 20 000 à 49 000 => 33",
+      "[2] De 50 000 à 99 999 => 44",
+      "[3] De 100 000 à 199 999 => 66",
+      "[4] Plus de 200 000 => 72,50"
+    ],
+    "details": {
+      "gap_value": 49001,
+      "row_a": [
+        [
+          ">=",
+          20000
+        ],
+        [
+          "<=",
+          49000
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          50000
+        ],
+        [
+          "<=",
+          99999
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_unsat_row",
+    "article_id": "LEGIARTI000019275524",
+    "code_name": "Code de la sécurité sociale.",
+    "article_num": "Annexe (2) à l'art. A931-11-11",
+    "table_idx": 3,
+    "col_idx": 1,
+    "header": "COMPTES RACCORDÉS",
+    "span": "Unsatisfiable table row: '6495 et 6492'",
+    "rows": [
+      "[3] 7092 et 7095 => D1b | ",
+      "[17] 6495 et 6492 => D7c cession | ",
+      "[19] 6242 et 6245 => D9 | "
+    ],
+    "details": {
+      "bounds": [
+        [
+          ">=",
+          6495
+        ],
+        [
+          "<=",
+          6492
+        ]
+      ],
+      "raw": "6495 et 6492"
+    }
+  },
+  {
+    "kind": "table_gap",
+    "article_id": "LEGIARTI000020437758",
+    "code_name": "Code de la sécurité sociale.",
+    "article_num": "Annexe (1) à l'art. A931-11-11",
+    "table_idx": 3,
+    "col_idx": 1,
+    "header": "COMPTES \n raccordés",
+    "span": "x = 23 uncovered between '21 et 22' and '25 et 26'",
+    "rows": [
+      "[2] 21 et 22 => A2a | Net des comptes 28 et 29 correspondants",
+      "[3] 25 et 26 => A2b | Net des comptes 28 et 29 correspondants",
+      "[18] 400 et 401 => A5aa | Valeur positive ou négative",
+      "[22] 43 et 44 => A5cb | Soldes débiteurs nets du compte 49"
+    ],
+    "details": {
+      "gap_value": 23,
+      "row_a": [
+        [
+          ">=",
+          21
+        ],
+        [
+          "<=",
+          22
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          25
+        ],
+        [
+          "<=",
+          26
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_gap",
+    "article_id": "LEGIARTI000051936151",
+    "code_name": "Code de l'action sociale et des familles",
+    "article_num": "R214-10-3",
+    "table_idx": 1,
+    "col_idx": 0,
+    "header": "Potentiel financier par habitant de la commune",
+    "span": "x = 701 uncovered between '< 700 €' and '≥ 900 € et < 1 200 €'",
+    "rows": [
+      "[1] < 700 € => 0,8",
+      "[3] ≥ 900 € et < 1 200 € => 0,6",
+      "[4] ≥ 1 200€ => 0,5"
+    ],
+    "details": {
+      "gap_value": 701,
+      "row_a": [
+        [
+          "<",
+          700
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          900
+        ],
+        [
+          "<",
+          1200
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_gap",
+    "article_id": "LEGIARTI000054396386",
+    "code_name": "Code des pensions militaires d'invalidité et des victimes de guerre.",
+    "article_num": "Annexe 2",
+    "table_idx": 1,
+    "col_idx": 3,
+    "header": "",
+    "span": "x = 51 uncovered between '40 à 50' and '60 à 70'",
+    "rows": [
+      "[10] 15 à 20 => a. En mauvaise position d'hyperextension ou de flexion | 10 à 15",
+      "[11] 8 à 10 => b. En bonne position, c'est-à-dire en rectitude, dans le prolongement du pied | 5",
+      "[13] 7 à 15 => a. En position défavorable (hyperextension, flexion, chevauchement sur les voisins) | 0 à 15",
+      "[19] 15 à 20 => Deux phalanges et métatarsien | 20",
+      "[23] 3 à 5 => Un orteil dans sa totalité | 0",
+      "[25] 13 à 15 => Gros orteil et deuxième | 7",
+      "[26] 16 à 20 => Gros orteil, deuxième et troisième | 8",
+      "[27] 9 à 15 => Deuxième, troisième et quatrième | 4",
+      "[28] 9 à 15 => Trois derniers | 5",
+      "[32] 5 à 10 => Un métatarsien | 5",
+      "[44] 15 à 20 => Talalgie chronique consécutive à des exostoses sous-calcanéennes | 10 à 30",
+      "[55] 0 à 10 => a. Avec angle de mobilité favorable, le pied conservant des mouvements qui oscillent de 15° autour de l'angle droit | 0 à 10",
+      "[56] 10 à 30 => b. Avec angle de mobilité défavorable (pied talus ou équin) | 10 à 30",
+      "[60] 15 à 20 => a. A angle droit, sans déformation du pied et avec mobilité suffisante des orteils | 10",
+      "[61] 15 à 20 => b. A angle droit, avec déformation ou atrophie du pied, et gêne des mouvements des orteils | 20 à 30",
+      "[62] 30 à 50 => c. En altitude vicieuse du pied | 30 à 45",
+      "[75] 40 à 50 => Plante du pied basculant et regardant en dehors, la marche et la station debout s'effectuant sur la partie interne de la plante du pied, voire sur le bord interne | 20 à 45",
+      "[77] 25 à 30 => a. Consolidation rectiligne, avec raccourcissement de 3 à 4 centimètres, gros cal saillant atrophie plus ou moins accusée | 15 à 25",
+      "[89] 30 à 40 => b. Extension active complète, mais faible, flexion peu limitée | 20",
+      "[90] 40 à 50 => c. Extension active presque nulle, atrophie notable de la cuisse | 40",
+      "[104] 10 à 20 => a. Suivant que la limitation de mobilité se situe dans le secteur utile ou en dehors | ",
+      "[107] 30 à 40 => En extension complète ou quasi complète | 35",
+      "[111] 10 à 20 => Hydarthrose chronique à poussées récidivantes, avec amyotrophie marquée | 10 à 30",
+      "[133] 10 à 20 => Raccourcissement de 1 à 4 centimètres, sans raideurs articulaires ni atrophie musculaire | 5 à 10",
+      "[134] 20 à 40 => Raccourcissement de 3 à 6 centimètres, avec atrophie musculaire moyenne, sans raideurs articulaires | 20",
+      "[135] 20 à 40 => Raccourcissement de 3 à 6 centimètres, avec raideurs articulaires | 30",
+      "[152] 40 à 50 => a. En bonne position | 75",
+      "[153] 60 à 70 => b. En attitude vicieuse (flexion, adduction, abduction, rotation) | 85"
+    ],
+    "details": {
+      "gap_value": 51,
+      "row_a": [
+        [
+          ">=",
+          40
+        ],
+        [
+          "<=",
+          50
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          60
+        ],
+        [
+          "<=",
+          70
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_gap",
+    "article_id": "LEGIARTI000054396399",
+    "code_name": "Code des pensions militaires d'invalidité et des victimes de guerre.",
+    "article_num": "Annexe 2 (suite)",
+    "table_idx": 8,
+    "col_idx": 3,
+    "header": "",
+    "span": "x = 71 uncovered between '40 à 50' and '80 à 100'",
+    "rows": [
+      "[24] 40 à 50 => Prolapsus du rectum : voir incontinence ou rétention fécale | ",
+      "[25] 20 à 40 => Fistules anales : suivant leur siège (extra-sphinctérienne ou intra-sphinctérienne), leur nombre et leur étendue, curabilité opératoire, sinon | 10 à 40",
+      "[33] 50 à 70 => – avec détérioration de la constitution : un degré accentué | ",
+      "[37] 10 à 30 => a. Inguinale | 10 à 20",
+      "[38] 10 à 20 => b. Crurale | 10 à 30",
+      "[40] 5 à 10 => d. Bilatérale | 20 à 30",
+      "[44] 5 à 10 => a. Cicatrices sans hernie ni éventration très larges et adhérentes, limitant les mouvements du tronc | 10 à 30",
+      "[46] 10 à 20 => c. Cicatrice avec éventration | 30 à 60",
+      "[47] 20 à 60 => Hernie ou éventration, sans cicatrices, consécutive à des ruptures musculaires étendues | 10 à 40",
+      "[48] 20 à 60 => Eventration hypogastrique | 10 à 20",
+      "[55] 40 à 50 => Splénectomie | 20 à 50",
+      "[56] 80 à 100 => Leucémie | ",
+      "[58] 30 à 70 => Diabète sucré | 5 à 30"
+    ],
+    "details": {
+      "gap_value": 71,
+      "row_a": [
+        [
+          ">=",
+          40
+        ],
+        [
+          "<=",
+          50
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          80
+        ],
+        [
+          "<=",
+          100
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_overlap",
+    "article_id": "LEGIARTI000020670599",
+    "code_name": "Code de la santé publique",
+    "article_num": "Annexe 11-2 (suite 1)",
+    "table_idx": 3,
+    "col_idx": 1,
+    "header": "jusqu'à 3 %",
+    "span": "x = 5 matches both 'jusqu'à 5 %' (- unilatérale) and '5 à 12 %' (- bilatérale)",
+    "rows": [
+      "[1] jusqu'à 5 % => Hypoesthésie ou anesthésie avec dysesthésies dans le territoire du nerf sous-orbitaire  \n comprenant le déficit gingivo-dentaire",
+      "[3] jusqu'à 5 % => - unilatérale",
+      "[4] 5 à 12 % => - bilatérale",
+      "[6] jusqu'à 5 % => - unilatérale",
+      "[7] 10 à 12 % => - bilatérale"
+    ],
+    "details": {
+      "overlap_value": 5,
+      "row_a": [
+        [
+          "<=",
+          5
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          5
+        ],
+        [
+          "<=",
+          12
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_overlap",
+    "article_id": "LEGIARTI000020670604",
+    "code_name": "Code de la santé publique",
+    "article_num": "Annexe 11-2 (suite 2)",
+    "table_idx": 2,
+    "col_idx": 1,
+    "header": "Dominant",
+    "span": "x = 3 matches both 'jusqu'à 3 %' (Défaut de prono-supination hors secteur utile) and '3 à 10 %' (Déficits de flexion-extension dans le secteur utile)",
+    "rows": [
+      "[4] jusqu'à 3 % => Défaut d'extension hors secteur utile | jusqu'à 2 %",
+      "[5] jusqu'à 3 % => Défaut de prono-supination hors secteur utile | jusqu'à 2 %",
+      "[6] 3 à 10 % => Déficits de flexion-extension dans le secteur utile | 2 à 8 %",
+      "[7] jusqu'à 20 % => Raideur combinée, prono-supination et flexion-extension | jusqu'à 15 %",
+      "[9] 15 à 20 % => - appareillable | 10 à 15 %"
+    ],
+    "details": {
+      "overlap_value": 3,
+      "row_a": [
+        [
+          "<=",
+          3
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          3
+        ],
+        [
+          "<=",
+          10
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_overlap",
+    "article_id": "LEGIARTI000020670604",
+    "code_name": "Code de la santé publique",
+    "article_num": "Annexe 11-2 (suite 2)",
+    "table_idx": 2,
+    "col_idx": 2,
+    "header": "Non dominant",
+    "span": "x = 2 matches both 'jusqu'à 2 %' (Défaut de prono-supination hors secteur utile) and '2 à 8 %' (Déficits de flexion-extension dans le secteur utile)",
+    "rows": [
+      "[4] jusqu'à 2 % => Défaut d'extension hors secteur utile | jusqu'à 3 %",
+      "[5] jusqu'à 2 % => Défaut de prono-supination hors secteur utile | jusqu'à 3 %",
+      "[6] 2 à 8 % => Déficits de flexion-extension dans le secteur utile | 3 à 10 %",
+      "[7] jusqu'à 15 % => Raideur combinée, prono-supination et flexion-extension | jusqu'à 20 %",
+      "[9] 10 à 15 % => - appareillable | 15 à 20 %"
+    ],
+    "details": {
+      "overlap_value": 2,
+      "row_a": [
+        [
+          "<=",
+          2
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          2
+        ],
+        [
+          "<=",
+          8
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_overlap",
+    "article_id": "LEGIARTI000020670604",
+    "code_name": "Code de la santé publique",
+    "article_num": "Annexe 11-2 (suite 2)",
+    "table_idx": 3,
+    "col_idx": 1,
+    "header": "Dominant",
+    "span": "x = 3 matches both 'jusqu'à 3 %' (Raideur flexion-extension hors secteur utile) and '3 à 8 %' (Raideur combinée dans le secteur utile, flexion-extension, inclinaisons latérales \n (sans atteinte de la prono-supination))",
+    "rows": [
+      "[3] jusqu'à 3 % => Raideur flexion-extension hors secteur utile | jusqu'à 2 %",
+      "[4] 3 à 8 % => Raideur combinée dans le secteur utile, flexion-extension, inclinaisons latérales \n (sans atteinte de la prono-supination) | 2 à 6 %",
+      "[5] 4 à 15 % => Raideur combinée dans le secteur utile, flexion-extension, inclinaisons latérales \n et prono-supination | 3 à 12 %"
+    ],
+    "details": {
+      "overlap_value": 3,
+      "row_a": [
+        [
+          "<=",
+          3
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          3
+        ],
+        [
+          "<=",
+          8
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_overlap",
+    "article_id": "LEGIARTI000020670604",
+    "code_name": "Code de la santé publique",
+    "article_num": "Annexe 11-2 (suite 2)",
+    "table_idx": 3,
+    "col_idx": 2,
+    "header": "Non dominant",
+    "span": "x = 2 matches both 'jusqu'à 2 %' (Raideur flexion-extension hors secteur utile) and '2 à 6 %' (Raideur combinée dans le secteur utile, flexion-extension, inclinaisons latérales \n (sans atteinte de la prono-supination))",
+    "rows": [
+      "[3] jusqu'à 2 % => Raideur flexion-extension hors secteur utile | jusqu'à 3 %",
+      "[4] 2 à 6 % => Raideur combinée dans le secteur utile, flexion-extension, inclinaisons latérales \n (sans atteinte de la prono-supination) | 3 à 8 %",
+      "[5] 3 à 12 % => Raideur combinée dans le secteur utile, flexion-extension, inclinaisons latérales \n et prono-supination | 4 à 15 %"
+    ],
+    "details": {
+      "overlap_value": 2,
+      "row_a": [
+        [
+          "<=",
+          2
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          2
+        ],
+        [
+          "<=",
+          6
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_gap",
+    "article_id": "LEGIARTI000020670604",
+    "code_name": "Code de la santé publique",
+    "article_num": "Annexe 11-2 (suite 2)",
+    "table_idx": 8,
+    "col_idx": 1,
+    "header": "30 %",
+    "span": "x = 16 uncovered between '8 à 15 %' and '20 à 25 %'",
+    "rows": [
+      "[1] 35 à 40 % => Ankylose en attitude vicieuse..........",
+      "[3] 35 à 40 % => Arthrodèse en attitude vicieuse..........",
+      "[5] 8 à 15 % => Limitation de la flexion, de l'abduction et de la rotation externe dans le secteur \n de mobilité utile de la hanche..........",
+      "[6] 20 à 25 % => Raideur de hanche en attitude vicieuse : flexum, rotation interne, adduction..........",
+      "[8] jusqu'à 8 % => Limitation minime des amplitudes articulaires ; selon le secteur de mobilité atteint.........."
+    ],
+    "details": {
+      "gap_value": 16,
+      "row_a": [
+        [
+          ">=",
+          8
+        ],
+        [
+          "<=",
+          15
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          20
+        ],
+        [
+          "<=",
+          25
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_gap",
+    "article_id": "LEGIARTI000020670608",
+    "code_name": "Code de la santé publique",
+    "article_num": "Annexe 11-2 (suite 3)",
+    "table_idx": 4,
+    "col_idx": 1,
+    "header": "5 à 10 %",
+    "span": "x = 16 uncovered between '10 à 15 %' and '20 à 30 %'",
+    "rows": [
+      "[1] 10 à 15 % => Avec fuites inopinées, conservation d'un contrôle sphinctérien",
+      "[2] 20 à 30 % => Sans possibilité de contrôle sphinctérien"
+    ],
+    "details": {
+      "gap_value": 16,
+      "row_a": [
+        [
+          ">=",
+          10
+        ],
+        [
+          "<=",
+          15
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          20
+        ],
+        [
+          "<=",
+          30
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_gap",
+    "article_id": "LEGIARTI000048626123",
+    "code_name": "Code des impositions sur les biens et services",
+    "article_num": "L453-20",
+    "table_idx": 0,
+    "col_idx": 0,
+    "header": "FRACTION DES SOMMES TAXABLES (M€)",
+    "span": "x = 10 uncovered between 'Inférieure à 10' and 'Supérieure à 10 et inférieure ou égale à 250'",
+    "rows": [
+      "[1] Inférieure à 10 => 0 %",
+      "[2] Supérieure à 10 et inférieure ou égale à 250 => 0,5 %",
+      "[3] Supérieure à 250 et inférieure ou égale à 500 => 2,1 %",
+      "[4] Supérieure à 500 et inférieure ou égale à 750 => 2,8 %",
+      "[5] Supérieure à 750 => 3,5 %"
+    ],
+    "details": {
+      "gap_value": 10,
+      "row_a": [
+        [
+          "<",
+          10
+        ]
+      ],
+      "row_b": [
+        [
+          ">",
+          10
+        ],
+        [
+          "<=",
+          250
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_overlap",
+    "article_id": "LEGIARTI000049804718",
+    "code_name": "Code des impositions sur les biens et services",
+    "article_num": "A471-66",
+    "table_idx": 0,
+    "col_idx": 0,
+    "header": "FRACTION DE LA BASE IMPOSABLE (en millions d'euros)",
+    "span": "x = 100 matches both 'Jusqu'à 100' (0,033 %) and 'De 100 à 200' (0,013 %)",
+    "rows": [
+      "[1] Jusqu'à 100 => 0,033 %",
+      "[2] De 100 à 200 => 0,013 %"
+    ],
+    "details": {
+      "overlap_value": 100,
+      "row_a": [
+        [
+          "<=",
+          100
+        ]
+      ],
+      "row_b": [
+        [
+          ">=",
+          100
+        ],
+        [
+          "<=",
+          200
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "table_gap",
+    "article_id": "LEGIARTI000050546621",
+    "code_name": "Code général de la fonction publique",
+    "article_num": "D132-40",
+    "table_idx": 0,
+    "col_idx": 0,
+    "header": "Indicateur 6 : Taux d'agents publics du sexe sous-représenté parmi les 10 % d'agents publics les mieux rémunérés occupant les emplois de type 1 à 5 du dispositif prévu à l'article R. 132-19",
+    "span": "x = 10 uncovered between 'Inférieur à 10' and 'Supérieur à 10'",
+    "rows": [
+      "[2] Inférieur à 10 => 0 points",
+      "[3] Supérieur à 10 => 1 point",
+      "[4] Supérieur à 20 => 2 points",
+      "[5] Supérieur à 30 => 4 points",
+      "[6] Supérieur à 35 => 6 points",
+      "[7] Supérieur à 40 => 8 points",
+      "[8] Supérieur à 45 => 9 points"
+    ],
+    "details": {
+      "gap_value": 10,
+      "row_a": [
+        [
+          "<",
+          10
+        ]
+      ],
+      "row_b": [
+        [
+          ">",
+          10
+        ]
+      ]
+    }
+  }
+]

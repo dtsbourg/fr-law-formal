@@ -1,0 +1,606 @@
+[
+  {
+    "kind": "bracket_gap",
+    "article_id": "LEGIARTI000046423477",
+    "code_name": "Code de commerce",
+    "article_num": "R752-6",
+    "span": "x = 300 m2 uncovered between ['-'] and ['-', '-']",
+    "context": "- la surface de vente et le secteur d'activité de chacun des magasins de plus de 300 mètres carrés de surface de vente ; | - l'estimation du nombre de magasins de moins de 300 mètres carrés de surface de vente et de la surface de vente totale de ces magasins ; | - si le projet s'intègre dans un ensemble commercial existant : une liste des magasins de cet ensemble commercial exploités sur plus de 300 mètres carrés de surface de vente, ainsi qu'à titre facultatif, la mention des enseignes de ces magasins ;",
+    "details": {
+      "unit": "m2",
+      "gap_value": 300,
+      "branches": [
+        [
+          "-",
+          [
+            [
+              ">",
+              300,
+              "plus de 300 mètres carrés"
+            ]
+          ]
+        ],
+        [
+          "-",
+          [
+            [
+              "<",
+              300,
+              "moins de 300 mètres carrés"
+            ]
+          ]
+        ],
+        [
+          "-",
+          [
+            [
+              ">",
+              300,
+              "plus de 300 mètres carrés"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "date_bracket_gap",
+    "article_id": "LEGIARTI000048180184",
+    "code_name": "Code de la consommation",
+    "article_num": "D412-50",
+    "span": "date = 28 juin 2025 (20250628) uncovered between strict `<` and `>`",
+    "context": "1° Médias temporels préenregistrés publiés avant le 28 juin 2025 ; | 2° Formats de fichiers bureautiques publiés avant le 28 juin 2025 ; | 5° Contenu des sites internet et des applications mobiles qui sont considérés comme des archives, à savoir qu'ils ne présentent que des contenus qui ne sont pas actualisés ou modifiés après le 28 juin 2025.",
+    "details": {
+      "gap_date": 20250628,
+      "gap_date_str": "28 juin 2025",
+      "branches": [
+        [
+          "1°",
+          [
+            [
+              "<",
+              20250628,
+              "avant le 28 juin 2025"
+            ]
+          ]
+        ],
+        [
+          "2°",
+          [
+            [
+              "<",
+              20250628,
+              "avant le 28 juin 2025"
+            ]
+          ]
+        ],
+        [
+          "5°",
+          [
+            [
+              ">",
+              20250628,
+              "après le 28 juin 2025"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "date_bracket_gap",
+    "article_id": "LEGIARTI000006280350",
+    "code_name": "Code de la propriété intellectuelle",
+    "article_num": "R514-6",
+    "span": "date = 15 septembre 1992 (19920915) uncovered between strict `<` and `>`",
+    "context": "1° Les dépôts effectués avant le 15 septembre 1992 restent soumis, en ce qui concerne les conditions de présentation matérielle, aux dispositions antérieurement applicables ; | 2° Les réquisitions de maintien, réquisitions de publicité ou prorogation, demandes de restitution ou de communication présentées avant le 15 septembre 1992 sont exécutées conformément aux dispositions antérieurement en vigueur ; | 5° Sont seules portées au registre les inscriptions effectuées à l'initiative du directeur général de l'institut et afférentes à des actes intervenus postérieurement au 15 septembre 1992.",
+    "details": {
+      "gap_date": 19920915,
+      "gap_date_str": "15 septembre 1992",
+      "branches": [
+        [
+          "1°",
+          [
+            [
+              "<",
+              19920915,
+              "avant le 15 septembre 1992"
+            ]
+          ]
+        ],
+        [
+          "2°",
+          [
+            [
+              "<",
+              19920915,
+              "avant le 15 septembre 1992"
+            ]
+          ]
+        ],
+        [
+          "5°",
+          [
+            [
+              ">",
+              19920915,
+              "postérieurement au 15 septembre 1992"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "bracket_gap",
+    "article_id": "LEGIARTI000045210209",
+    "code_name": "Code général des collectivités territoriales",
+    "article_num": "L1111-9-1",
+    "span": "x = 30000 habitants uncovered between ['4°'] and ['3°', '5°']",
+    "context": "3° Les présidents des établissements publics de coopération intercommunale à fiscalité propre de plus de 30 000 habitants ayant leur siège sur le territoire de la région ; | 4° Un représentant élu des établissements publics de coopération intercommunale à fiscalité propre de moins de 30 000 habitants ayant leur siège sur le territoire de chaque département ; | 5° Un représentant élu des communes de plus de 30 000 habitants de chaque département ; | 7° Un représentant élu des communes de moins de 3 500 habitants de chaque département ;",
+    "details": {
+      "unit": "habitants",
+      "gap_value": 30000,
+      "branches": [
+        [
+          "3°",
+          [
+            [
+              ">",
+              30000,
+              "plus de 30 000 habitants"
+            ]
+          ]
+        ],
+        [
+          "4°",
+          [
+            [
+              "<",
+              30000,
+              "moins de 30 000 habitants"
+            ]
+          ]
+        ],
+        [
+          "5°",
+          [
+            [
+              ">",
+              30000,
+              "plus de 30 000 habitants"
+            ]
+          ]
+        ],
+        [
+          "7°",
+          [
+            [
+              "<",
+              3500,
+              "moins de 3 500 habitants"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "bracket_gap",
+    "article_id": "LEGIARTI000006397296",
+    "code_name": "Code général des collectivités territoriales",
+    "article_num": "D3142-1",
+    "span": "x = 2000 habitants uncovered between ['1°'] and ['2°']",
+    "context": "1° Trois maires de communes de moins de 2 000 habitants, désignés par le collège des maires de communes de moins de 2 000 habitants ; | 2° Trois maires de communes de plus de 2 000 habitants, désignés par le collège des maires de communes de plus de 2 000 habitants ;",
+    "details": {
+      "unit": "habitants",
+      "gap_value": 2000,
+      "branches": [
+        [
+          "1°",
+          [
+            [
+              "<",
+              2000,
+              "moins de 2 000 habitants"
+            ],
+            [
+              "<",
+              2000,
+              "moins de 2 000 habitants"
+            ]
+          ]
+        ],
+        [
+          "2°",
+          [
+            [
+              ">",
+              2000,
+              "plus de 2 000 habitants"
+            ],
+            [
+              ">",
+              2000,
+              "plus de 2 000 habitants"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "bracket_gap",
+    "article_id": "LEGIARTI000027375982",
+    "code_name": "Code général des collectivités territoriales",
+    "article_num": "R2336-3",
+    "span": "x = 10000 euros uncovered between ['1°'] and ['2°']",
+    "context": "1° Si le montant de la contribution individuelle est inférieur à 10 000 euros, le prélèvement est réalisé en une fois avant le 30 novembre ; | 2° Si le montant de la contribution est supérieur à 10 000 euros, les prélèvements sont réalisés mensuellement.",
+    "details": {
+      "unit": "euros",
+      "gap_value": 10000,
+      "branches": [
+        [
+          "1°",
+          [
+            [
+              "<",
+              10000,
+              "inférieur à 10 000 euros"
+            ]
+          ]
+        ],
+        [
+          "2°",
+          [
+            [
+              ">",
+              10000,
+              "supérieur à 10 000 euros"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "bracket_gap",
+    "article_id": "LEGIARTI000027375968",
+    "code_name": "Code général des collectivités territoriales",
+    "article_num": "R2336-6",
+    "span": "x = 10000 euros uncovered between ['1°'] and ['2°']",
+    "context": "1° Si le montant de l'attribution est inférieur à 10 000 euros, le versement est réalisé en une fois avant le 30 novembre, dans la limite des disponibilités du fonds ; | 2° Si le montant de l'attribution est supérieur à 10 000 euros, les versements sont réalisés mensuellement.",
+    "details": {
+      "unit": "euros",
+      "gap_value": 10000,
+      "branches": [
+        [
+          "1°",
+          [
+            [
+              "<",
+              10000,
+              "inférieur à 10 000 euros"
+            ]
+          ]
+        ],
+        [
+          "2°",
+          [
+            [
+              ">",
+              10000,
+              "supérieur à 10 000 euros"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "bracket_gap",
+    "article_id": "LEGIARTI000046756142",
+    "code_name": "Code général des collectivités territoriales",
+    "article_num": "D1111-2",
+    "span": "x = 30000 habitants uncovered between ['b)'] and ['c)']",
+    "context": "b) Le ou les représentants mentionnés au 4° sont élus en leur sein par les présidents des établissements publics de coopération intercommunale à fiscalité propre de moins de 30 000 habitants ayant leur siège sur le territoire du département ; | c) Le ou les représentants mentionnés au 5° sont élus en leur sein par les maires des communes de plus de 30 000 habitants du département ; | e) Le ou les représentants mentionnés au 7° sont élus en leur sein par les maires des communes de moins de 3 500 habitants du département.",
+    "details": {
+      "unit": "habitants",
+      "gap_value": 30000,
+      "branches": [
+        [
+          "b)",
+          [
+            [
+              "<",
+              30000,
+              "moins de 30 000 habitants"
+            ]
+          ]
+        ],
+        [
+          "c)",
+          [
+            [
+              ">",
+              30000,
+              "plus de 30 000 habitants"
+            ]
+          ]
+        ],
+        [
+          "e)",
+          [
+            [
+              "<",
+              3500,
+              "moins de 3 500 habitants"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "date_bracket_gap",
+    "article_id": "LEGIARTI000049914040",
+    "code_name": "Code général des collectivités territoriales",
+    "article_num": "Rubrique 1",
+    "span": "date = 1er janvier 1956 (19560101) uncovered between strict `<` and `>`",
+    "context": "- renseignements portant sur de la documentation hypothécaire constituée avant le 1er janvier 1956 (imprimés 3230 SD ou 3231SD) ; | - renseignements portant sur de la documentation hypothécaire constituée après le 1er janvier 1956 (imprimés 3233 SD ou 3236SD ou 3240 SD) ;",
+    "details": {
+      "gap_date": 19560101,
+      "gap_date_str": "1er janvier 1956",
+      "branches": [
+        [
+          "-",
+          [
+            [
+              "<",
+              19560101,
+              "avant le 1er janvier 1956"
+            ]
+          ]
+        ],
+        [
+          "-",
+          [
+            [
+              ">",
+              19560101,
+              "après le 1er janvier 1956"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "date_bracket_gap",
+    "article_id": "LEGIARTI000053336832",
+    "code_name": "Code rural et de la pêche maritime",
+    "article_num": "R781-63",
+    "span": "date = 1er janvier 1964 (19640101) uncovered between strict `<` and `>`",
+    "context": "a) Qui auraient donné lieu à cotisation avant le 1er janvier 1964 si les dispositions du décret n° 64-906 du 28 août 1964, relatif à l'application du chapitre IV-1 du titre II du livre VII du code rural portant extension de l'assurance vieillesse aux départements d'outre-mer avaient | b) Postérieurement au 1er janvier 1964, si elles ont donné lieu au paiement des cotisations d'assurance vieillesse des personnes non salariées des professions agricoles prévues à l'article L. 781-36 ;",
+    "details": {
+      "gap_date": 19640101,
+      "gap_date_str": "1er janvier 1964",
+      "branches": [
+        [
+          "a)",
+          [
+            [
+              "<",
+              19640101,
+              "avant le 1er janvier 1964"
+            ]
+          ]
+        ],
+        [
+          "b)",
+          [
+            [
+              ">",
+              19640101,
+              "Postérieurement au 1er janvier 1964"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "date_bracket_gap",
+    "article_id": "LEGIARTI000033819198",
+    "code_name": "Code des pensions militaires d'invalidité et des victimes de la guerre.",
+    "article_num": "R343-2",
+    "span": "date = 16 juin 1940 (19400616) uncovered between strict `<` and `>`",
+    "context": "2° A partir de l'expiration, quand celle-ci est postérieure au 16 juin 1940, de la peine prononcée par un tribunal avant le 16 juin 1940. | 2° Soit si, postérieurement au 16 juin 1940, et pour les personnes mentionnées au 2° de l'article L. 343-3, à partir du commencement de la période de maintien d'internement, elles se sont évadées ou ont été atteintes d'une maladie ou d'une infirmité imputable à l'internement et ayan",
+    "details": {
+      "gap_date": 19400616,
+      "gap_date_str": "16 juin 1940",
+      "branches": [
+        [
+          "2°",
+          [
+            [
+              "<",
+              19400616,
+              "avant le 16 juin 1940"
+            ]
+          ]
+        ],
+        [
+          "2°",
+          [
+            [
+              ">",
+              19400616,
+              "postérieurement au 16 juin 1940"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "bracket_gap",
+    "article_id": "LEGIARTI000006839681",
+    "code_name": "Code de l'environnement",
+    "article_num": "R581-2",
+    "span": "x = 2000 habitants uncovered between ['1°'] and ['2°']",
+    "context": "1° 4 mètres carrés pour les communes de moins de 2 000 habitants ; | 2° 4 mètres carrés plus 2 mètres carrés par tranche de 2 000 habitants au-delà de 2 000 habitants, pour les communes de 2 000 à 10 000 habitants ; | 3° 12 mètres carrés plus 5 mètres carrés par tranche de 10 000 habitants au-delà de 10 000 habitants, pour les autres communes.",
+    "details": {
+      "unit": "habitants",
+      "gap_value": 2000,
+      "branches": [
+        [
+          "1°",
+          [
+            [
+              "<",
+              2000,
+              "moins de 2 000 habitants"
+            ]
+          ]
+        ],
+        [
+          "2°",
+          [
+            [
+              ">",
+              2000,
+              "au-delà de 2 000 habitants"
+            ]
+          ]
+        ],
+        [
+          "3°",
+          [
+            [
+              ">",
+              10000,
+              "au-delà de 10 000 habitants"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "date_bracket_gap",
+    "article_id": "LEGIARTI000027298318",
+    "code_name": "Code de l'environnement",
+    "article_num": "R543-21",
+    "span": "date = 1er janvier 1976 (19760101) uncovered between strict `<` and `>`",
+    "context": "- à partir du 1er janvier 2017 si l'appareil a été fabriqué avant le 1er janvier 1976 ; | - à partir du 1er janvier 2020 si l'appareil a été fabriqué après le 1er janvier 1976 et avant le 1er janvier 1981 ;",
+    "details": {
+      "gap_date": 19760101,
+      "gap_date_str": "1er janvier 1976",
+      "branches": [
+        [
+          "-",
+          [
+            [
+              "<",
+              19760101,
+              "avant le 1er janvier 1976"
+            ]
+          ]
+        ],
+        [
+          "-",
+          [
+            [
+              ">",
+              19760101,
+              "après le 1er janvier 1976"
+            ],
+            [
+              "<",
+              19810101,
+              "avant le 1er janvier 1981"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "date_bracket_gap",
+    "article_id": "LEGIARTI000027298318",
+    "code_name": "Code de l'environnement",
+    "article_num": "R543-21",
+    "span": "date = 1er janvier 1981 (19810101) uncovered between strict `<` and `>`",
+    "context": "- à partir du 1er janvier 2020 si l'appareil a été fabriqué après le 1er janvier 1976 et avant le 1er janvier 1981 ; | - à partir du 1er janvier 2023 si l'appareil a été fabriqué après le 1er janvier 1981.",
+    "details": {
+      "gap_date": 19810101,
+      "gap_date_str": "1er janvier 1981",
+      "branches": [
+        [
+          "-",
+          [
+            [
+              ">",
+              19760101,
+              "après le 1er janvier 1976"
+            ],
+            [
+              "<",
+              19810101,
+              "avant le 1er janvier 1981"
+            ]
+          ]
+        ],
+        [
+          "-",
+          [
+            [
+              ">",
+              19810101,
+              "après le 1er janvier 1981"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "bracket_overlap",
+    "article_id": "LEGIARTI000034381212",
+    "code_name": "Code de l'énergie",
+    "article_num": "D111-63",
+    "span": "x = 24 heures matches both ['a)', '2°']",
+    "context": "a) Lorsque la période de mesure est inférieure ou égale à 24 heures, sur l'agrégation de comptages d'au moins 100 points de soutirage ou 10 points d'injection ; | 2° Si l'intervalle de temps de mesure est supérieur ou égal à 24 heures, les données doivent être basées sur l'agrégation de comptages d'au moins 100 points de soutirage ou 10 points d'injection ;",
+    "details": {
+      "unit": "heures",
+      "overlap_value": 24,
+      "matched_labels": [
+        "a)",
+        "2°"
+      ],
+      "branches": [
+        [
+          "a)",
+          [
+            [
+              "<=",
+              24,
+              "inférieure ou égale à 24 heures"
+            ]
+          ]
+        ],
+        [
+          "2°",
+          [
+            [
+              ">=",
+              24,
+              "supérieur ou égal à 24 heures"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+]
