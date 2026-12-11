@@ -51,7 +51,10 @@ To reproduce the full Python + CamemBERT + Z3 pipeline from DILA's open-data dum
 │   ├── cross_article_lr_v2.py    # Cross-article L. vs R./D. miner (67,278 pairs + CamemBERT embeddings + Z3)
 │   ├── history_check.py          # Regression test: reruns the table check on every past version of every table
 │   ├── build_graph.py            # Reference graph of all LEGI articles, codes and uncodified texts (data/legi_graph.sqlite)
-│   └── graph_checks.py           # Dangling references: citations to article numbers with nothing in force
+│   ├── graph_checks.py           # Dangling references: citations to article numbers with nothing in force
+│   ├── rulebook.py               # Rules extracted from prose: piecewise cases, each with a verbatim quote checked against the text
+│   ├── clusters/retraite.py      # Retirement age (CSS L. 161-17-2, L. 161-17-3, D. 351-1-1) in that format
+│   └── check_retraite.py         # Z3 checks on the retirement cluster; writes lean/FrLaw/Retraite.lean
 ├── lean/
 │   ├── FrLaw.lean                # Top-level target importing all verified modules
 │   └── FrLaw/
@@ -67,6 +70,7 @@ To reproduce the full Python + CamemBERT + Z3 pipeline from DILA's open-data dum
 │       ├── Retractation.lean     # L3: Code de la consommation (L. 221-18..L. 221-24, L. 217-3, L. 217-7)
 │       ├── Succession.lean       # L3: Code civil (Art. 913, 914-1)
 │       ├── ProcedurePenale.lean  # L3: Code de procédure pénale (Art. 7..9, 63, 706-88)
-│       └── DroitAuteur.lean      # L3: Code de la propriété intellectuelle (L. 123-1..L. 123-4)
+│       ├── DroitAuteur.lean      # L3: Code de la propriété intellectuelle (L. 123-1..L. 123-4)
+│       └── Retraite.lean         # Retirement age across L. 161-17-2, L. 161-17-3, D. 351-1-1 (generated, 11 theorems)
 └── results/                      # JSON outputs from each extractor
 ```
