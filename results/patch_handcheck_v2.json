@@ -1,0 +1,2005 @@
+{
+  "seed": 20261211,
+  "scope": "direct_heading, non-case mismatches from Track A v2 (src/patch_checks.py + src/patch_history.py)",
+  "groups": {
+    "past_only": {
+      "population": 94,
+      "sample_size": 30,
+      "items": [
+        {
+          "src_code": "Code de l'environnement",
+          "src_num": "R651-5",
+          "target_num": "R123-3",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2005-08-05..2012-06-01"
+          ],
+          "old_text": "entrant dans le champ d'application défini aux articles R. 123-1 et R. 123-2",
+          "verdict": "real_rot",
+          "note": "Target R123-3 rewritten 2012-06-01",
+          "src_id": "LEGIARTI000006839849",
+          "target_id": "LEGIARTI000025089174",
+          "regime": "identite",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code général des collectivités territoriales",
+          "src_num": "D1872-1",
+          "target_num": "R1612-18",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2000-04-09..2003-07-03",
+            "2003-07-01..2015-03-22"
+          ],
+          "old_text": "du président du conseil général, du président du conseil régional",
+          "verdict": "undetermined",
+          "note": "Spécialité territory (Polynésie française) with no declared freeze version; undetermined",
+          "src_id": "LEGIARTI000021369216",
+          "target_id": "LEGIARTI000028250530",
+          "regime": "specialite",
+          "class_v2_2": "past_only_undetermined",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code du travail",
+          "src_num": "L8323-1-1",
+          "target_num": "L8221-3",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2011-12-23..2018-01-01"
+          ],
+          "old_text": "en application de l'article L. 133-6-7-1 du code de la sécurité sociale",
+          "verdict": "real_rot",
+          "note": "L. 133-6-7-1 -> L. 613-4 (2018-01-01)",
+          "src_id": "LEGIARTI000035885654",
+          "target_id": "LEGIARTI000044056622",
+          "regime": "identite",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de la construction et de l'habitation.",
+          "src_num": "L861-5",
+          "target_num": "L822-2",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2019-09-01..2026-07-01"
+          ],
+          "old_text": "les deux premiers alinéas de l'article L. 512-2 du code de la sécurité sociale",
+          "verdict": "real_rot",
+          "note": "Target L822-2 rewritten 2026-07-01",
+          "src_id": "LEGIARTI000044405110",
+          "target_id": "LEGIARTI000053548530",
+          "regime": "identite",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de la commande publique",
+          "src_num": "L3361-2",
+          "target_num": "L3133-11",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2019-04-01..2019-07-05"
+          ],
+          "old_text": "à l'article L. 441-6 du code de commerce",
+          "verdict": "undetermined",
+          "note": "L. 3361-1 table lists L. 3133-10 and L. 3133-12 but omits L. 3133-11 (adapts an article not extended to French Polynesia); undetermined/unextended",
+          "src_id": "LEGIARTI000048256315",
+          "target_id": "LEGIARTI000038725421",
+          "regime": "specialite",
+          "class_v2_2": "past_only_undetermined",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de l'action sociale et des familles",
+          "src_num": "R522-1",
+          "target_num": "D262-95",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2009-06-01..2013-10-21"
+          ],
+          "old_text": "le président du conseil général transmet",
+          "verdict": "real_rot",
+          "note": "conseil général -> conseil départemental (2013-10-21)",
+          "src_id": "LEGIARTI000051679759",
+          "target_id": "LEGIARTI000050941360",
+          "regime": "identite",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de l'entrée et du séjour des étrangers et du droit d'asile.",
+          "src_num": "R446-3",
+          "target_num": "R426-20",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2021-05-01..2023-01-01"
+          ],
+          "old_text": "établissement public de santé ou l'organisme de formation",
+          "verdict": "frozen_ok",
+          "note": "Fits frozen historical version via Lifou table opening default date",
+          "src_id": "LEGIARTI000055027471",
+          "target_id": "LEGIARTI000046877490",
+          "regime": "specialite",
+          "class_v2_2": "frozen_ok",
+          "freeze_dates_v2_2": [
+            "2020-12-16"
+          ]
+        },
+        {
+          "src_code": "Code de l'action sociale et des familles",
+          "src_num": "R522-1",
+          "target_num": "R262-106",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2009-06-20..2012-01-01",
+            "2012-01-01..2016-01-01",
+            "2016-01-01..2022-04-18",
+            "2022-04-18..2025-01-01"
+          ],
+          "old_text": "au département et aux organismes chargés du service de la prestation",
+          "verdict": "real_rot",
+          "note": "au département et aux -> au département, aux (2025-01-01)",
+          "src_id": "LEGIARTI000051679759",
+          "target_id": "LEGIARTI000050942958",
+          "regime": "identite",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code général des collectivités territoriales",
+          "src_num": "D5843-2",
+          "target_num": "R5721-1",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2000-04-09..2015-03-22"
+          ],
+          "old_text": "du conseil général",
+          "verdict": "undetermined",
+          "note": "Spécialité territory (Polynésie française) with no declared freeze version; undetermined",
+          "src_id": "LEGIARTI000019587810",
+          "target_id": "LEGIARTI000028250378",
+          "regime": "specialite",
+          "class_v2_2": "past_only_undetermined",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code civil",
+          "src_num": "2508",
+          "target_num": "2377",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2013-01-01..2022-01-01"
+          ],
+          "old_text": "par une inscription au fichier immobilier, de la manière déterminée par les articles suivants et par les articles 2426 et 2428",
+          "verdict": "real_rot",
+          "note": "Code civil 2377 rewritten in 2022 sûretés reform",
+          "src_id": "LEGIARTI000035902940",
+          "target_id": "LEGIARTI000044071601",
+          "regime": "identite",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code rural",
+          "src_num": "R571-24",
+          "target_num": "R511-43",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "1988-11-30..1990-09-30",
+            "1990-09-30..1999-06-23",
+            "2000-06-23..2006-06-30",
+            "2006-06-30..2007-03-16",
+            "2007-03-16..2012-07-01",
+            "2012-07-01..2018-07-22"
+          ],
+          "old_text": "et des salariés mentionnés respectivement aux 1 et 3 de l'article R. 511-6",
+          "verdict": "minor_symbol_rot",
+          "note": "1 et 3 -> 1° et 3° in R511-43 (2018-07-22)",
+          "src_id": "LEGIARTI000032716323",
+          "target_id": "LEGIARTI000049998981",
+          "regime": "identite",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de l'action sociale et des familles",
+          "src_num": "R522-2",
+          "target_num": "R262-106",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2009-06-20..2012-01-01",
+            "2012-01-01..2016-01-01",
+            "2016-01-01..2022-04-18",
+            "2022-04-18..2025-01-01"
+          ],
+          "old_text": "au département et aux organismes chargés du service de la prestation",
+          "verdict": "real_rot",
+          "note": "au département et aux -> au département, aux (2025-01-01)",
+          "src_id": "LEGIARTI000051679844",
+          "target_id": "LEGIARTI000050942958",
+          "regime": "identite",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de l'entrée et du séjour des étrangers et du droit d'asile.",
+          "src_num": "R442-3",
+          "target_num": "R426-20",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2021-05-01..2023-01-01"
+          ],
+          "old_text": "établissement public de santé ou l'organisme de formation",
+          "verdict": "real_rot",
+          "note": "Target R426-20 reordered entities (2023-01-01)",
+          "src_id": "LEGIARTI000055027468",
+          "target_id": "LEGIARTI000046877490",
+          "regime": "identite",
+          "class_v2_2": "frozen_ok",
+          "freeze_dates_v2_2": [
+            "2020-12-16"
+          ]
+        },
+        {
+          "src_code": "Code rural",
+          "src_num": "D371-9",
+          "target_num": "D343-4",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2007-08-24..2008-12-19",
+            "2008-12-19..2016-08-24"
+          ],
+          "old_text": "des articles L. 722-4 à L. 722-7",
+          "verdict": "real_rot",
+          "note": "D343-4 rewritten 2016-08-24",
+          "src_id": "LEGIARTI000032715712",
+          "target_id": "LEGIARTI000047522652",
+          "regime": "identite",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code pénitentiaire",
+          "src_num": "D772-13",
+          "target_num": "D115-15",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2022-05-01..2022-09-01"
+          ],
+          "old_text": ", après avis du préfet de département et, à Paris, du préfet de police,",
+          "verdict": "frozen_ok",
+          "note": "Fits frozen historical version via Lifou table opening default date",
+          "src_id": "LEGIARTI000046367695",
+          "target_id": "LEGIARTI000051908206",
+          "regime": "specialite",
+          "class_v2_2": "frozen_ok",
+          "freeze_dates_v2_2": [
+            "2022-03-30"
+          ]
+        },
+        {
+          "src_code": "Code de procédure pénale",
+          "src_num": "R417",
+          "target_num": "R149",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "1983-10-01..2002-05-05",
+            "2002-05-05..2014-05-30"
+          ],
+          "old_text": "comptable direct du Trésor",
+          "verdict": "real_rot",
+          "note": "comptable direct du Trésor -> comptable DGFiP (2014-05-30)",
+          "src_id": "LEGIARTI000006518514",
+          "target_id": "LEGIARTI000039347852",
+          "regime": "unnamed",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de l'action sociale et des familles",
+          "src_num": "R532-3",
+          "target_num": "R146-30",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2005-12-20..2024-11-15"
+          ],
+          "old_text": "directeur départemental du travail, de l'emploi et de la formation professionnelle",
+          "verdict": "real_rot",
+          "note": "DDTEFP -> DDETS wording reordered (2024-11-15)",
+          "src_id": "LEGIARTI000033326990",
+          "target_id": "LEGIARTI000050494723",
+          "regime": "identite",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code pénitentiaire",
+          "src_num": "D762-14",
+          "target_num": "D115-15",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2022-05-01..2022-09-01"
+          ],
+          "old_text": ", après avis du préfet de département et, à Paris, du préfet de police,",
+          "verdict": "frozen_ok",
+          "note": "Fits frozen historical version via Lifou table opening default date",
+          "src_id": "LEGIARTI000046367483",
+          "target_id": "LEGIARTI000051908206",
+          "regime": "specialite",
+          "class_v2_2": "frozen_ok",
+          "freeze_dates_v2_2": [
+            "2022-03-30"
+          ]
+        },
+        {
+          "src_code": "Code de l'environnement",
+          "src_num": "R651-9",
+          "target_num": "R141-9",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2005-08-05..2011-07-14"
+          ],
+          "old_text": "le directeur régional de l'environnement ainsi que les services déconcentrés intéressés",
+          "verdict": "real_rot",
+          "note": "DIREN -> DREAL (2011-07-14)",
+          "src_id": "LEGIARTI000006839854",
+          "target_id": "LEGIARTI000024360729",
+          "regime": "identite",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de l'action sociale et des familles",
+          "src_num": "R541-4",
+          "target_num": "D146-10",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2004-10-26..2016-09-10"
+          ],
+          "old_text": "de l'association départementale des maires ou, à Paris, du maire de Paris",
+          "verdict": "real_rot",
+          "note": "D146-10 rewritten 2016-09-10",
+          "src_id": "LEGIARTI000046022662",
+          "target_id": "LEGIARTI000053627745",
+          "regime": "identite",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de l'entrée et du séjour des étrangers et du droit d'asile.",
+          "src_num": "R591-7",
+          "target_num": "R531-11",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2021-05-01..2025-12-29",
+            "2025-12-29..2026-06-08"
+          ],
+          "old_text": "dans les conditions prévues à l'article R. 531-17",
+          "verdict": "real_rot",
+          "note": "Target R531-11 amended 2026-06-08 (EU reg 2024/1348)",
+          "src_id": "LEGIARTI000053221102",
+          "target_id": "LEGIARTI000054214844",
+          "regime": "unnamed",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de commerce",
+          "src_num": "D917-7",
+          "target_num": "D711-67-1",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2007-07-01..2010-12-03",
+            "2010-12-03..2016-12-30"
+          ],
+          "old_text": "de l'industrie, du commerce et des services",
+          "verdict": "real_rot",
+          "note": "D711-67-1 rewritten 2016-12-30",
+          "src_id": "LEGIARTI000030260242",
+          "target_id": "LEGIARTI000043308058",
+          "regime": "identite",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de l'action sociale et des familles",
+          "src_num": "R544-5",
+          "target_num": "R451-1",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2005-03-01..2017-01-01",
+            "2017-01-01..2017-04-15"
+          ],
+          "old_text": "chaque région en association avec les départements",
+          "verdict": "real_rot",
+          "note": "R451-1 wording amended 2017-04-15",
+          "src_id": "LEGIARTI000041420891",
+          "target_id": "LEGIARTI000039653086",
+          "regime": "identite",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code rural",
+          "src_num": "R582-41",
+          "target_num": "R526-1",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "1980-11-15..1990-09-30",
+            "1990-09-30..2008-04-21"
+          ],
+          "old_text": "dans le département ou l'arrondissement où la société a son siège",
+          "verdict": "undetermined",
+          "note": "Spécialité territory (Nouvelle-Calédonie) with no declared freeze version; undetermined",
+          "src_id": "LEGIARTI000006593896",
+          "target_id": "LEGIARTI000018680775",
+          "regime": "specialite",
+          "class_v2_2": "past_only_undetermined",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de l'entrée et du séjour des étrangers et du droit d'asile.",
+          "src_num": "R591-14",
+          "target_num": "R521-9",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2021-05-01..2026-06-08"
+          ],
+          "old_text": ", ou lorsque ses empreintes relevées en application de l'article R. 521-7 sont inexploitables,",
+          "verdict": "real_rot",
+          "note": "Target R521-9 amended 2026-06-08 (EU reg 2024/1348)",
+          "src_id": "LEGIARTI000053221064",
+          "target_id": "LEGIARTI000054215307",
+          "regime": "identite",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de la sécurité intérieure",
+          "src_num": "L346-2",
+          "target_num": "L313-4",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2012-05-01..2013-09-06",
+            "2013-09-06..2018-08-01"
+          ],
+          "old_text": "articles L. 762-1 et L. 762-2 du code de commerce",
+          "verdict": "real_rot",
+          "note": "L313-4 amended 2018-08-01",
+          "src_id": "LEGIARTI000039183402",
+          "target_id": "LEGIARTI000038666537",
+          "regime": "specialite",
+          "class_v2_2": "frozen_rot",
+          "freeze_dates_v2_2": [
+            "2026-08-03"
+          ]
+        },
+        {
+          "src_code": "Code de commerce",
+          "src_num": "L957-2",
+          "target_num": "L711-6",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2000-09-21..2005-08-03"
+          ],
+          "old_text": "ou la commune",
+          "verdict": "undetermined",
+          "note": "Spécialité territory (Wallis-et-Futuna) with no declared freeze version; undetermined",
+          "src_id": "LEGIARTI000006245655",
+          "target_id": "LEGIARTI000051898203",
+          "regime": "unnamed",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de l'action sociale et des familles",
+          "src_num": "R524-4",
+          "target_num": "R241-16",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2005-12-31..2012-12-21",
+            "2012-12-21..2016-03-01",
+            "2016-03-01..2017-01-01"
+          ],
+          "old_text": "départementale",
+          "verdict": "real_rot",
+          "note": "R241-16 rewritten 2017-01-01 (CMI)",
+          "src_id": "LEGIARTI000033320312",
+          "target_id": "LEGIARTI000033706381",
+          "regime": "identite",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de l'entrée et du séjour des étrangers et du droit d'asile.",
+          "src_num": "R594-3",
+          "target_num": "R521-9",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2021-05-01..2026-06-08"
+          ],
+          "old_text": "ou lorsque ses empreintes relevées en application de l'article R. 521-7 sont inexploitables,",
+          "verdict": "frozen_ok",
+          "note": "Fits frozen historical version via Lifou table opening default date",
+          "src_id": "LEGIARTI000042805860",
+          "target_id": "LEGIARTI000054215307",
+          "regime": "specialite",
+          "class_v2_2": "frozen_ok",
+          "freeze_dates_v2_2": [
+            "2020-12-16"
+          ]
+        },
+        {
+          "src_code": "Code de la santé publique",
+          "src_num": "D3844-3",
+          "target_num": "R3222-6",
+          "class": "past_only",
+          "freeze_dates": [],
+          "matching_versions": [
+            "2011-08-01..2016-02-04"
+          ],
+          "old_text": "le directeur de l'agence régionale de santé",
+          "verdict": "real_rot",
+          "note": "R3222-6 amended 2016-02-04",
+          "src_id": "LEGIARTI000024411586",
+          "target_id": "LEGIARTI000031972104",
+          "regime": "unnamed",
+          "class_v2_2": "past_only",
+          "freeze_dates_v2_2": []
+        }
+      ],
+      "distinct_in_sample": 27,
+      "verdict_counts": {
+        "real_rot": 20,
+        "undetermined": 5,
+        "frozen_ok": 4,
+        "minor_symbol_rot": 1
+      }
+    },
+    "frozen_rot": {
+      "population": 12,
+      "sample_size": 12,
+      "items": [
+        {
+          "src_code": "Code de commerce",
+          "src_num": "L935-10",
+          "target_num": "L526-7",
+          "class": "frozen_rot",
+          "freeze_dates": [
+            "2019-05-22"
+          ],
+          "matching_versions": [
+            "2010-12-10..2014-06-20"
+          ],
+          "old_text": "auprès de la chambre d'agriculture compétente",
+          "verdict": "real_lifou_desync",
+          "note": "Lifou frozen 2019-05-22; wording gone 2014-06-20",
+          "src_id": "LEGIARTI000023760308",
+          "target_id": "LEGIARTI000044056355",
+          "regime": "unnamed",
+          "class_v2_2": "frozen_unparsed",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code monétaire et financier",
+          "src_num": "R773-10",
+          "target_num": "R519-8",
+          "class": "frozen_rot",
+          "freeze_dates": [
+            "2022-11-23"
+          ],
+          "matching_versions": [
+            "2012-12-28..2013-05-09",
+            "2013-01-15..2012-12-28",
+            "2013-05-09..2014-11-06",
+            "2014-11-06..2016-07-01",
+            "2016-07-01..2019-03-21",
+            "2019-03-21..2022-06-18"
+          ],
+          "old_text": "d'un diplôme sanctionnant des études supérieures d'un niveau de formation II",
+          "verdict": "real_lifou_desync",
+          "note": "Lifou frozen 2022-11-23; niveau II -> niveau 6 on 2022-06-18",
+          "src_id": "LEGIARTI000051538316",
+          "target_id": "LEGIARTI000046645628",
+          "regime": "specialite",
+          "class_v2_2": "frozen_rot",
+          "freeze_dates_v2_2": [
+            "2022-11-23"
+          ]
+        },
+        {
+          "src_code": "Code monétaire et financier",
+          "src_num": "R774-10",
+          "target_num": "R519-8",
+          "class": "frozen_rot",
+          "freeze_dates": [
+            "2022-11-23"
+          ],
+          "matching_versions": [
+            "2012-12-28..2013-05-09",
+            "2013-01-15..2012-12-28",
+            "2013-05-09..2014-11-06",
+            "2014-11-06..2016-07-01",
+            "2016-07-01..2019-03-21",
+            "2019-03-21..2022-06-18"
+          ],
+          "old_text": "d'un diplôme sanctionnant des études supérieures d'un niveau de formation II",
+          "verdict": "real_lifou_desync",
+          "note": "Lifou frozen 2022-11-23; niveau II -> niveau 6 on 2022-06-18",
+          "src_id": "LEGIARTI000051538310",
+          "target_id": "LEGIARTI000046645628",
+          "regime": "specialite",
+          "class_v2_2": "frozen_rot",
+          "freeze_dates_v2_2": [
+            "2022-11-23"
+          ]
+        },
+        {
+          "src_code": "Code monétaire et financier",
+          "src_num": "R775-9",
+          "target_num": "R519-8",
+          "class": "frozen_rot",
+          "freeze_dates": [
+            "2022-11-23"
+          ],
+          "matching_versions": [
+            "2012-12-28..2013-05-09",
+            "2013-01-15..2012-12-28",
+            "2013-05-09..2014-11-06",
+            "2014-11-06..2016-07-01",
+            "2016-07-01..2019-03-21",
+            "2019-03-21..2022-06-18"
+          ],
+          "old_text": "d'un diplôme sanctionnant des études supérieures d'un niveau de formation II",
+          "verdict": "real_lifou_desync",
+          "note": "Lifou frozen 2022-11-23; niveau II -> niveau 6 on 2022-06-18",
+          "src_id": "LEGIARTI000051538304",
+          "target_id": "LEGIARTI000046645628",
+          "regime": "specialite",
+          "class_v2_2": "frozen_rot",
+          "freeze_dates_v2_2": [
+            "2022-11-23"
+          ]
+        },
+        {
+          "src_code": "Code général des collectivités territoriales",
+          "src_num": "L5843-2",
+          "target_num": "L5721-6-3",
+          "class": "frozen_rot",
+          "freeze_dates": [
+            "2015-08-07"
+          ],
+          "matching_versions": [
+            "1999-07-13..2015-03-22"
+          ],
+          "old_text": "d'un représentant du conseil général lorsque le département est membre du syndicat et d'un représentant du conseil régional lorsque la région est membre du syndicat",
+          "verdict": "real_lifou_desync",
+          "note": "Frozen 2015-08-07; conseil général -> départemental on 2015-03-22",
+          "src_id": "LEGIARTI000054195062",
+          "target_id": "LEGIARTI000031020468",
+          "regime": "specialite",
+          "class_v2_2": "frozen_rot",
+          "freeze_dates_v2_2": [
+            "2015-08-07"
+          ]
+        },
+        {
+          "src_code": "Code général des collectivités territoriales",
+          "src_num": "L5842-4",
+          "target_num": "L5211-7",
+          "class": "frozen_rot",
+          "freeze_dates": [
+            "2022-02-21"
+          ],
+          "matching_versions": [
+            "2009-12-12..2014-03-23",
+            "2014-03-23..2013-05-19",
+            "2014-03-23..2020-01-01"
+          ],
+          "old_text": "par les articles L. 44 à L. 46, L. 228 à L. 237-1 et L. 239 du code électoral",
+          "verdict": "real_lifou_desync",
+          "note": "Frozen 2022-02-21; L. 44 à L. 46 -> L. 44 à L. 45-1 on 2020-01-01",
+          "src_id": "LEGIARTI000054236450",
+          "target_id": "LEGIARTI000045214423",
+          "regime": "specialite",
+          "class_v2_2": "frozen_rot",
+          "freeze_dates_v2_2": [
+            "2022-02-21"
+          ]
+        },
+        {
+          "src_code": "Code de l'action sociale et des familles",
+          "src_num": "L571-1",
+          "target_num": "L147-4",
+          "class": "frozen_rot",
+          "freeze_dates": [
+            "2021-08-02"
+          ],
+          "matching_versions": [
+            "2002-01-23..2015-03-22"
+          ],
+          "old_text": "au président du conseil général",
+          "verdict": "real_lifou_desync",
+          "note": "Frozen 2021-08-02; conseil général -> départemental on 2015-03-22",
+          "src_id": "LEGIARTI000047084364",
+          "target_id": "LEGIARTI000045137413",
+          "regime": "specialite",
+          "class_v2_2": "frozen_rot",
+          "freeze_dates_v2_2": [
+            "2021-08-02"
+          ]
+        },
+        {
+          "src_code": "Code de la santé publique",
+          "src_num": "L1521-1",
+          "target_num": "L1110-11",
+          "class": "frozen_rot",
+          "freeze_dates": [
+            "2016-01-26",
+            "2021-08-02",
+            "2021-08-24",
+            "2022-03-02"
+          ],
+          "matching_versions": [
+            "2002-03-05..2010-02-26"
+          ],
+          "old_text": "le représentant de l'Etat dans la région, en accord avec le directeur régional de l'action sanitaire et sociale,",
+          "verdict": "real_lifou_desync",
+          "note": "Frozen 2016..2022; DRASS -> ARS on 2010-02-26",
+          "src_id": "LEGIARTI000047468707",
+          "target_id": "LEGIARTI000054137783",
+          "regime": "specialite",
+          "class_v2_2": "frozen_unparsed",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de la santé publique",
+          "src_num": "L1541-4",
+          "target_num": "L1122-2",
+          "class": "frozen_rot",
+          "freeze_dates": [
+            "2020-03-11"
+          ],
+          "matching_versions": [
+            "2000-06-22..2004-08-11",
+            "2004-08-11..2012-03-07"
+          ],
+          "old_text": "recherche biomédicale",
+          "verdict": "real_lifou_desync",
+          "note": "Frozen 2020-03-11; recherche biomédicale already replaced 2012-03-07",
+          "src_id": "LEGIARTI000054138883",
+          "target_id": "LEGIARTI000041721117",
+          "regime": "specialite",
+          "class_v2_2": "frozen_rot",
+          "freeze_dates_v2_2": [
+            "2020-03-11"
+          ]
+        },
+        {
+          "src_code": "Code de l'éducation",
+          "src_num": "D685-2",
+          "target_num": "D633-13",
+          "class": "frozen_rot",
+          "freeze_dates": [
+            "2020-10-29"
+          ],
+          "matching_versions": [
+            "2016-07-24..2019-10-07"
+          ],
+          "old_text": "mentionné à l'article R. 6153-11 du code de la santé publique",
+          "verdict": "trivial_xml_space",
+          "note": "DILA XML stray space after apostrophe: l' article vs l'article",
+          "src_id": "LEGIARTI000055033333",
+          "target_id": "LEGIARTI000042479793",
+          "regime": "specialite",
+          "class_v2_2": "frozen_rot",
+          "freeze_dates_v2_2": [
+            "2020-10-29"
+          ]
+        },
+        {
+          "src_code": "Code de l'éducation",
+          "src_num": "D686-2",
+          "target_num": "D633-13",
+          "class": "frozen_rot",
+          "freeze_dates": [
+            "2020-10-29"
+          ],
+          "matching_versions": [
+            "2016-07-24..2019-10-07"
+          ],
+          "old_text": "mentionné à l'article R. 6153-11 du code de la santé publique",
+          "verdict": "trivial_xml_space",
+          "note": "DILA XML stray space after apostrophe: l' article vs l'article",
+          "src_id": "LEGIARTI000055033254",
+          "target_id": "LEGIARTI000042479793",
+          "regime": "specialite",
+          "class_v2_2": "frozen_rot",
+          "freeze_dates_v2_2": [
+            "2020-10-29"
+          ]
+        },
+        {
+          "src_code": "Code de l'éducation",
+          "src_num": "D687-2",
+          "target_num": "D633-13",
+          "class": "frozen_rot",
+          "freeze_dates": [
+            "2020-10-29"
+          ],
+          "matching_versions": [
+            "2016-07-24..2019-10-07"
+          ],
+          "old_text": "mentionné à l'article R. 6153-11 du code de la santé publique",
+          "verdict": "trivial_xml_space",
+          "note": "DILA XML stray space after apostrophe: l' article vs l'article",
+          "src_id": "LEGIARTI000055033100",
+          "target_id": "LEGIARTI000042479793",
+          "regime": "specialite",
+          "class_v2_2": "frozen_rot",
+          "freeze_dates_v2_2": [
+            "2020-10-29"
+          ]
+        }
+      ],
+      "distinct_in_sample": 8,
+      "verdict_counts": {
+        "real_lifou_desync": 9,
+        "trivial_xml_space": 3
+      }
+    },
+    "frozen_never": {
+      "population": 109,
+      "sample_size": 30,
+      "items": [
+        {
+          "src_code": "Code de l'éducation",
+          "src_num": "D686-2",
+          "target_num": "D613-27",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2021-11-12"
+          ],
+          "matching_versions": [],
+          "old_text": "la Commission des droits et de l'autonomie des handicapées. Le médecin",
+          "verdict": "real_slip_substance",
+          "note": "Omitted 'personnes' in 'des personnes handicapées'",
+          "src_id": "LEGIARTI000055033254",
+          "target_id": "LEGIARTI000044324779",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2021-11-12"
+          ]
+        },
+        {
+          "src_code": "Code monétaire et financier",
+          "src_num": "L773-26",
+          "target_num": "L526-17",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2013-07-26"
+          ],
+          "matching_versions": [],
+          "old_text": "Par dérogation aux dispositions des 4° et 5° de l'article 1844-7 du code civil,",
+          "verdict": "real_slip_substance",
+          "note": "Inserted 'dispositions des' before '4° et 5°'",
+          "src_id": "LEGIARTI000051559278",
+          "target_id": "LEGIARTI000027853839",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2013-07-26"
+          ]
+        },
+        {
+          "src_code": "Code monétaire et financier",
+          "src_num": "D773-22",
+          "target_num": "D533-14",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2017-09-06"
+          ],
+          "matching_versions": [],
+          "old_text": "mentionnées au 5 de l'article 71 du règlement délégué (UE) n° 2017/565 de la Commission du 25 avril 2016",
+          "verdict": "real_slip_typography",
+          "note": "Inserted 'n°' before '2017/565'",
+          "src_id": "LEGIARTI000051537132",
+          "target_id": "LEGIARTI000035531050",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2017-09-06"
+          ]
+        },
+        {
+          "src_code": "Code général des collectivités territoriales",
+          "src_num": "L5842-6",
+          "target_num": "L5211-16",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "1999-07-12"
+          ],
+          "matching_versions": [],
+          "old_text": "aux deuxième à cinquième alinéas",
+          "verdict": "wrong_target",
+          "note": "Parser missed 'II bis.-Pour l'application de l'article L. 5211-17-2'",
+          "src_id": "LEGIARTI000046708836",
+          "target_id": "LEGIARTI000006392835",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "1999-07-12"
+          ]
+        },
+        {
+          "src_code": "Code de la commande publique",
+          "src_num": "L3371-2",
+          "target_num": "L3123-4",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2023-03-09"
+          ],
+          "matching_versions": [],
+          "old_text": "méconnaissances des obligations prévues aux articles L. 1146-1, L. 8221-1, L. 8221-3, L. 8221-5, L. 8231-1, L. 8241-1, L. 8251-1 et L. 8251-2 du code du travail",
+          "verdict": "real_slip_substance",
+          "note": "Plural 'méconnaissances' + wrong placement of L. 1146-1",
+          "src_id": "LEGIARTI000048256455",
+          "target_id": "LEGIARTI000047292996",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2023-03-09"
+          ]
+        },
+        {
+          "src_code": "Code de la sécurité intérieure",
+          "src_num": "R345-4",
+          "target_num": "R313-20",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2023-07-03"
+          ],
+          "matching_versions": [],
+          "old_text": "prévues par l'article L. 762-2 du code du commerce;",
+          "verdict": "real_slip_typography",
+          "note": "'code du commerce' instead of 'code de commerce'",
+          "src_id": "LEGIARTI000049825222",
+          "target_id": "LEGIARTI000047786896",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2023-07-03"
+          ]
+        },
+        {
+          "src_code": "Code de l'éducation",
+          "src_num": "L977-1",
+          "target_num": "L917-1",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2019-07-26"
+          ],
+          "matching_versions": [],
+          "old_text": "Cet pour lesquels une aide a été reconnue nécessaire par la commission mentionnée à l'article L. 146-9 du code de l'action sociale et des familles",
+          "verdict": "real_slip_substance",
+          "note": "Typo 'Cet pour lesquels' instead of 'et pour lesquels'",
+          "src_id": "LEGIARTI000045066324",
+          "target_id": "LEGIARTI000049603726",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2019-07-26"
+          ]
+        },
+        {
+          "src_code": "Code des transports",
+          "src_num": "R5755-1-1",
+          "target_num": "R5553-1",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2023-12-29"
+          ],
+          "matching_versions": [],
+          "old_text": "l'organisme mentionné à l'article L. 213-4 du code de la sécurité sociale",
+          "verdict": "real_absent",
+          "note": "Quoted L. 213-4 clause absent from R5553-1",
+          "src_id": "LEGIARTI000048843356",
+          "target_id": "LEGIARTI000048841507",
+          "regime": "identite",
+          "class_v2_2": "frozen_unparsed",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de l'éducation",
+          "src_num": "L685-1",
+          "target_num": "L634-1",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2009-07-21"
+          ],
+          "matching_versions": [],
+          "old_text": "dans les structures définies au chapitre VI du titre IV du livre Ier de la partie VI du code de la santé publique",
+          "verdict": "real_slip_typography",
+          "note": "'chapitre VI' vs 'chapitre 6'",
+          "src_id": "LEGIARTI000054704692",
+          "target_id": "LEGIARTI000020892332",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2009-07-21"
+          ]
+        },
+        {
+          "src_code": "Code monétaire et financier",
+          "src_num": "D775-21",
+          "target_num": "D533-4",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2017-09-06"
+          ],
+          "matching_versions": [],
+          "old_text": "conformément au 4 de l'article 71 du règlement délégué (UE) n° 2017/565 de la Commission du 25 avril 2016",
+          "verdict": "real_slip_typography",
+          "note": "Inserted 'n°' before '2017/565'",
+          "src_id": "LEGIARTI000051537120",
+          "target_id": "LEGIARTI000035531028",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2017-09-06"
+          ]
+        },
+        {
+          "src_code": "Code des transports",
+          "src_num": "R5780-2",
+          "target_num": "R5000-1",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2016-12-28",
+            "2024-05-22"
+          ],
+          "matching_versions": [],
+          "old_text": "et relevant de l'article L. 2213-23 du code général des collectivités territoriales",
+          "verdict": "real_slip_substance",
+          "note": "'et relevant de' vs 'relèvent du pouvoir de police du maire en application de'",
+          "src_id": "LEGIARTI000049586069",
+          "target_id": "LEGIARTI000049585210",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2016-12-28",
+            "2024-05-22"
+          ]
+        },
+        {
+          "src_code": "Code monétaire et financier",
+          "src_num": "L775-24",
+          "target_num": "L533-18-2",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2021-12-15"
+          ],
+          "matching_versions": [],
+          "old_text": "par l'article 1er du règlement délégué",
+          "verdict": "real_slip_typography",
+          "note": "'article 1er' vs 'article 1'",
+          "src_id": "LEGIARTI000053785497",
+          "target_id": "LEGIARTI000044505040",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2021-12-15"
+          ]
+        },
+        {
+          "src_code": "Code de l'éducation",
+          "src_num": "D375-2",
+          "target_num": "D321-7",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2014-11-18"
+          ],
+          "matching_versions": [],
+          "old_text": "auprès de la commission départementale d'appel prévue à l'article D. 321-8",
+          "verdict": "real_absent",
+          "note": "D. 321-8 appeal commission absent from D. 321-7 (wrong article in statute)",
+          "src_id": "LEGIARTI000054878184",
+          "target_id": "LEGIARTI000029783124",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2014-11-18"
+          ]
+        },
+        {
+          "src_code": "Code des douanes",
+          "src_num": "L782-2",
+          "target_num": "L222-6",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2026-04-08"
+          ],
+          "matching_versions": [],
+          "old_text": "par le règlement",
+          "verdict": "real_slip_substance",
+          "note": "2026 Code des douanes recodification: 'par le règlement' vs 'du règlement'",
+          "src_id": "LEGIARTI000053808309",
+          "target_id": "LEGIARTI000053805387",
+          "regime": "specialite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code monétaire et financier",
+          "src_num": "L775-24",
+          "target_num": "L533-2-2",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2021-06-23"
+          ],
+          "matching_versions": [],
+          "old_text": "mentionnée à l'article 84 de la directive 2013/36/UE du Parlement européen et du Conseil du 26 juin 2013",
+          "verdict": "wrong_target",
+          "note": "Multi-article clause 'L. 533-2-2 et au 1° de l'article L. 533-2-3'",
+          "src_id": "LEGIARTI000053785497",
+          "target_id": "LEGIARTI000043706983",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2021-06-23"
+          ]
+        },
+        {
+          "src_code": "Code de la commande publique",
+          "src_num": "L2681-2",
+          "target_num": "L2141-4",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2023-03-09"
+          ],
+          "matching_versions": [],
+          "old_text": "pour méconnaissances des obligations prévues aux articles L. 8221-1, L. 8221-3, L. 8221-5, L. 8231-1, L. 8241-1, L. 8251-1 et L. 8251-2 du code du travail",
+          "verdict": "real_slip_typography",
+          "note": "Plural 'méconnaissances' vs singular 'méconnaissance'",
+          "src_id": "LEGIARTI000038590277",
+          "target_id": "LEGIARTI000047293040",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2023-03-09"
+          ]
+        },
+        {
+          "src_code": "Code de la sécurité intérieure",
+          "src_num": "L647-1",
+          "target_num": "L625-5",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2026-08-18"
+          ],
+          "matching_versions": [],
+          "old_text": "ou de l'Etat partie à l'accord sur l'Espace économique européen",
+          "verdict": "wrong_target",
+          "note": "Parser missed 'et à l'article L. 612-24'",
+          "src_id": "LEGIARTI000054725793",
+          "target_id": "LEGIARTI000047555842",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2026-08-18"
+          ]
+        },
+        {
+          "src_code": "Code de la sécurité intérieure",
+          "src_num": "R344-3",
+          "target_num": "R313-20",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2023-07-03"
+          ],
+          "matching_versions": [],
+          "old_text": "prévues par l'article L. 762-2 du code du commerce;",
+          "verdict": "real_slip_typography",
+          "note": "'code du commerce' instead of 'code de commerce'",
+          "src_id": "LEGIARTI000049825170",
+          "target_id": "LEGIARTI000047786896",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2023-07-03"
+          ]
+        },
+        {
+          "src_code": "Code de la santé publique",
+          "src_num": "L5521-7",
+          "target_num": "L5134-3",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2016-01-26",
+            "2020-12-07",
+            "2021-08-02",
+            "2023-03-09"
+          ],
+          "matching_versions": [],
+          "old_text": "en Guadeloupe, en Guyane, en Martinique, à La Réunion, à Mayotte, à Saint-Barthélemy et à Saint-Martin",
+          "verdict": "real_slip_typography",
+          "note": "Target L5134-3 typo: 'dans en Guadeloupe... à Mayotte et à Saint-Barthélemy'",
+          "src_id": "LEGIARTI000047293552",
+          "target_id": "LEGIARTI000035253926",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2016-07-15",
+            "2026-08-01"
+          ]
+        },
+        {
+          "src_code": "Code de la commande publique",
+          "src_num": "L2671-2",
+          "target_num": "L2141-4",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2023-03-09"
+          ],
+          "matching_versions": [],
+          "old_text": "pour méconnaissances des obligations prévues aux articles L. 8221-1, L. 8221-3, L. 8221-5, L. 8231-1, L. 8241-1, L. 8251-1 et L. 8251-2 du code du travail",
+          "verdict": "real_slip_typography",
+          "note": "Plural 'méconnaissances' vs singular 'méconnaissance'",
+          "src_id": "LEGIARTI000048537249",
+          "target_id": "LEGIARTI000047293040",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2023-03-09"
+          ]
+        },
+        {
+          "src_code": "Code des douanes",
+          "src_num": "L724-5",
+          "target_num": "L443-5",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2026-04-08"
+          ],
+          "matching_versions": [],
+          "old_text": "L. 423-25",
+          "verdict": "real_absent",
+          "note": "2026 Code des douanes recodification: 'L. 423-25' absent from L. 443-5",
+          "src_id": "LEGIARTI000053807526",
+          "target_id": "LEGIARTI000053806693",
+          "regime": "identite",
+          "class_v2_2": "frozen_unparsed",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de la santé publique",
+          "src_num": "R4441-27",
+          "target_num": "R4126-35",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2007-03-25"
+          ],
+          "matching_versions": [],
+          "old_text": "3° et 4° de l'article L. 4124-6",
+          "verdict": "real_slip_typography",
+          "note": "'3° et 4°' vs 'au 3° et au 4°'",
+          "src_id": "LEGIARTI000047249296",
+          "target_id": "LEGIARTI000006912830",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2007-03-25"
+          ]
+        },
+        {
+          "src_code": "Code de la sécurité intérieure",
+          "src_num": "R646-3",
+          "target_num": "R625-13",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2024-04-04"
+          ],
+          "matching_versions": [],
+          "old_text": "ou dans un autre Etat partie à l'accord sur l'Espace économique européen",
+          "verdict": "wrong_target",
+          "note": "Parser missed 'et au premier alinéa à l'article R. 625-22'",
+          "src_id": "LEGIARTI000049384378",
+          "target_id": "LEGIARTI000049382555",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2024-04-04"
+          ]
+        },
+        {
+          "src_code": "Code des transports",
+          "src_num": "D6773-6",
+          "target_num": "D6325-75",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2025-04-25"
+          ],
+          "matching_versions": [],
+          "old_text": "interrégional de la direction de la sécurité civile",
+          "verdict": "real_slip_substance",
+          "note": "'sécurité civile' instead of 'sécurité de l'aviation civile'",
+          "src_id": "LEGIARTI000053304412",
+          "target_id": "LEGIARTI000051525445",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2025-04-25"
+          ]
+        },
+        {
+          "src_code": "Code monétaire et financier",
+          "src_num": "R742-15",
+          "target_num": "R221-8",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2011-03-16"
+          ],
+          "matching_versions": [],
+          "old_text": "et du livret de développement durable et solidaire",
+          "verdict": "real_slip_substance",
+          "note": "'livret de développement durable et solidaire' vs '...durable'",
+          "src_id": "LEGIARTI000051538235",
+          "target_id": "LEGIARTI000023723289",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2011-03-16"
+          ]
+        },
+        {
+          "src_code": "Code général des collectivités territoriales",
+          "src_num": "D2573-8",
+          "target_num": "R2123-7",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2016-11-18"
+          ],
+          "matching_versions": [],
+          "old_text": "de l'articleL. 3123-6 du code du travail",
+          "verdict": "real_slip_typography",
+          "note": "Missing space 'articleL.' + target still cited L. 212-4-3 at freeze date",
+          "src_id": "LEGIARTI000051517324",
+          "target_id": "LEGIARTI000033471245",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2016-11-18"
+          ]
+        },
+        {
+          "src_code": "Code monétaire et financier",
+          "src_num": "L774-21",
+          "target_num": "L521-8",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2018-12-12",
+            "2024-10-15"
+          ],
+          "matching_versions": [],
+          "old_text": "aux quatrième, cinquième et sixième alinéas du I de l'article L. 141-4",
+          "verdict": "real_slip_substance",
+          "note": "'quatrième, cinquième et sixième' vs 'quatrième et cinquième'/'quatrième et sixième'",
+          "src_id": "LEGIARTI000054336121",
+          "target_id": "LEGIARTI000050370353",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2024-10-15"
+          ]
+        },
+        {
+          "src_code": "Code de la sécurité intérieure",
+          "src_num": "R643-1",
+          "target_num": "R625-13",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2024-04-04"
+          ],
+          "matching_versions": [],
+          "old_text": "ou dans un autre Etat partie à l'accord sur l'Espace économique européen",
+          "verdict": "wrong_target",
+          "note": "Parser missed 'et au premier alinéa de l'article R. 625-22'",
+          "src_id": "LEGIARTI000049384410",
+          "target_id": "LEGIARTI000049382555",
+          "regime": "identite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de la commande publique",
+          "src_num": "L3361-2",
+          "target_num": "L3123-4",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2023-03-09"
+          ],
+          "matching_versions": [],
+          "old_text": "méconnaissances des obligations prévues aux articles L. 1146-1, L. 8221-1, L. 8221-3, L. 8221-5, L. 8231-1, L. 8241-1, L. 8251-1 et L. 8251-2 du code du travail",
+          "verdict": "real_slip_substance",
+          "note": "Plural 'méconnaissances' + wrong placement of L. 1146-1",
+          "src_id": "LEGIARTI000048256315",
+          "target_id": "LEGIARTI000047292996",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2023-03-09"
+          ]
+        },
+        {
+          "src_code": "Code monétaire et financier",
+          "src_num": "R742-17-1",
+          "target_num": "R221-118",
+          "class": "frozen_never",
+          "freeze_dates": [
+            "2024-06-15"
+          ],
+          "matching_versions": [],
+          "old_text": "ainsi que les articles 150-0 A, 150-0 D, 157, 200 A et 1417 du code général des impôts",
+          "verdict": "real_slip_substance",
+          "note": "'ainsi que les articles' vs 'ainsi que les dispositions des articles'",
+          "src_id": "LEGIARTI000049728266",
+          "target_id": "LEGIARTI000049732789",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2024-06-15"
+          ]
+        }
+      ],
+      "distinct_in_sample": 26,
+      "verdict_counts": {
+        "real_slip_substance": 11,
+        "real_slip_typography": 11,
+        "wrong_target": 5,
+        "real_absent": 3
+      }
+    },
+    "never": {
+      "population": 132,
+      "sample_size": 30,
+      "items": [
+        {
+          "src_code": "Code de la commande publique",
+          "src_num": "L2623-1",
+          "target_num": "L2372-1",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "aux articles L. 2172-2 et L. 2172-3",
+          "verdict": "real_slip_typography",
+          "note": "'aux articles' vs 'des articles'",
+          "src_id": "LEGIARTI000044338669",
+          "target_id": "LEGIARTI000044338688",
+          "regime": "identite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de l'action sociale et des familles",
+          "src_num": "R524-4",
+          "target_num": "R241-12",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "territoriale",
+          "verdict": "real_absent",
+          "note": "'territoriale' never in R241-12 (says 'départementale')",
+          "src_id": "LEGIARTI000033320312",
+          "target_id": "LEGIARTI000033706463",
+          "regime": "identite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code rural",
+          "src_num": "L271-7",
+          "target_num": "L251-7",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "Conformément à l'article 15 du règlement (UE) 2017/625 du Parlement européen et du Conseil du 15 mars 2017,",
+          "verdict": "real_slip_substance",
+          "note": "Inserted 'du Parlement européen et du Conseil'",
+          "src_id": "LEGIARTI000039329636",
+          "target_id": "LEGIARTI000039329478",
+          "regime": "identite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de l'entrée et du séjour des étrangers et du droit d'asile.",
+          "src_num": "R445-3",
+          "target_num": "R434-23",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "d'une durée supérieure à un an",
+          "verdict": "real_absent",
+          "note": "'d'une durée supérieure à un an' absent from R434-23",
+          "src_id": "LEGIARTI000055027494",
+          "target_id": "LEGIARTI000042806826",
+          "regime": "specialite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code pénitentiaire",
+          "src_num": "L764-3",
+          "target_num": "L322-3",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "dans le respect des conditions prévues par les dispositions de l'article L. 6141-5 du code de la santé publique",
+          "verdict": "real_slip_substance",
+          "note": "'dans le respect des conditions prévues' vs 'dans les conditions prévues'",
+          "src_id": "LEGIARTI000045479467",
+          "target_id": "LEGIARTI000045480144",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2022-03-30"
+          ]
+        },
+        {
+          "src_code": "Code des transports",
+          "src_num": "R5713-21",
+          "target_num": "R5312-84",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "Sans préjudice des dispositions des articles 7,8,9 de la loi n° 2008-660 du 4 juillet 2008 portant réforme portuaire,",
+          "verdict": "real_slip_typography",
+          "note": "'articles 7,8,9' vs 'articles 7, 8 et 9'",
+          "src_id": "LEGIARTI000030032010",
+          "target_id": "LEGIARTI000043517618",
+          "regime": "unnamed",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de la santé publique",
+          "src_num": "R4443-6",
+          "target_num": "R4234-36",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "aux articles L. 5124-4, L. 5125-16, L. 5142-8 et L. 6213-10-1",
+          "verdict": "real_absent",
+          "note": "Article list L. 5124-4..L. 6213-10-1 absent from R4234-36",
+          "src_id": "LEGIARTI000045387648",
+          "target_id": "LEGIARTI000045376463",
+          "regime": "specialite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de procédure pénale",
+          "src_num": "R406",
+          "target_num": "R117",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "fixés en application de l'article L. 162-15-2 du code de la sécurité sociale",
+          "verdict": "real_slip_substance",
+          "note": "'L. 162-15-2' vs 'L. 162-14-1' + 'en application de' vs 'sur le fondement de'",
+          "src_id": "LEGIARTI000034102714",
+          "target_id": "LEGIARTI000041604659",
+          "regime": "unnamed",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de la santé publique",
+          "src_num": "D4422-1",
+          "target_num": "D4232-1",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "des services de l'Etat chargés à l'échelon local de la santé",
+          "verdict": "trivial_punct",
+          "note": "Commas around 'à l'échelon local'",
+          "src_id": "LEGIARTI000020235552",
+          "target_id": "LEGIARTI000020235513",
+          "regime": "specialite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code général des collectivités territoriales",
+          "src_num": "D2573-32",
+          "target_num": "R2321-1",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "mentionnés à l'article L. 132-15 du code de l'urbanisme",
+          "verdict": "real_slip_substance",
+          "note": "Target R2321-1 omits 'du code de l'urbanisme' after L. 132-15",
+          "src_id": "LEGIARTI000031765749",
+          "target_id": "LEGIARTI000031793536",
+          "regime": "specialite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code des transports",
+          "src_num": "D6763-6",
+          "target_num": "D6332-14-1",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "par arrêté du ministre chargé de la sécurité civile en application de l'article R. 722-2 du code de la sécurité intérieur",
+          "verdict": "real_slip_substance",
+          "note": "'par arrêté ... en application' vs 'par l'arrêté ... pris en application'",
+          "src_id": "LEGIARTI000053304417",
+          "target_id": "LEGIARTI000053296907",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2023-10-31"
+          ]
+        },
+        {
+          "src_code": "Code des transports",
+          "src_num": "L4611-2",
+          "target_num": "L4462-5",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "le conseil d'administration de Voies navigables de France ou, par dérogation, son directeur général,",
+          "verdict": "real_slip_substance",
+          "note": "'par dérogation' vs 'par délégation'",
+          "src_id": "LEGIARTI000023082143",
+          "target_id": "LEGIARTI000023082434",
+          "regime": "unnamed",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code rural",
+          "src_num": "L271-7",
+          "target_num": "L251-18",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "du règlement (UE) 2016/2031 du Parlement européen et du Conseil du 26 octobre 2016",
+          "verdict": "real_slip_substance",
+          "note": "Inserted 'du Parlement européen et du Conseil'",
+          "src_id": "LEGIARTI000039329636",
+          "target_id": "LEGIARTI000047861458",
+          "regime": "identite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de la santé publique",
+          "src_num": "D1446-15",
+          "target_num": "D1432-42",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "la commission spécialisée dans le domaine des droits des usagers du système de santé est chargée, en collaboration avec les commissions spécialisées",
+          "verdict": "real_slip_substance",
+          "note": "Omitted 'autres' before 'commissions spécialisées'",
+          "src_id": "LEGIARTI000041552711",
+          "target_id": "LEGIARTI000043740558",
+          "regime": "identite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de procédure pénale",
+          "src_num": "900-1",
+          "target_num": "706-167",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "aux deuxième et troisième alinéas de l'article 414 du code des douanes",
+          "verdict": "real_slip_substance",
+          "note": "'deuxième et troisième alinéas' vs 'deuxième et dernier alinéas'",
+          "src_id": "LEGIARTI000023710523",
+          "target_id": "LEGIARTI000051741892",
+          "regime": "identite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code des transports",
+          "src_num": "L5792-3",
+          "target_num": "L5243-2-2",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "et les agents du 3° de l'article L. 5336-5",
+          "verdict": "real_slip_substance",
+          "note": "'les agents du 3°' vs 'les agents mentionnés au 3°'",
+          "src_id": "LEGIARTI000026587833",
+          "target_id": "LEGIARTI000027474213",
+          "regime": "specialite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code pénitentiaire",
+          "src_num": "L774-3",
+          "target_num": "L322-3",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "dans le respect des conditions prévues par les dispositions de l'article L. 6141-5 du code de la santé publique",
+          "verdict": "real_slip_substance",
+          "note": "'dans le respect des conditions prévues' vs 'dans les conditions prévues'",
+          "src_id": "LEGIARTI000045479413",
+          "target_id": "LEGIARTI000045480144",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2022-03-30"
+          ]
+        },
+        {
+          "src_code": "Code de l'entrée et du séjour des étrangers et du droit d'asile.",
+          "src_num": "R594-3",
+          "target_num": "R532-57",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "au préfet compétent et au directeur de l'Office français de l'immigration et de l'intégration",
+          "verdict": "real_slip_substance",
+          "note": "Omitted 'général' in 'directeur général de l'OFII'",
+          "src_id": "LEGIARTI000042805860",
+          "target_id": "LEGIARTI000042806308",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2020-12-16"
+          ]
+        },
+        {
+          "src_code": "Code de la commande publique",
+          "src_num": "L2651-2",
+          "target_num": "L2197-4",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "ou pour les marchés de droit privé, dans les conditions prévues par le code civil",
+          "verdict": "trivial_punct",
+          "note": "Comma after 'ou'",
+          "src_id": "LEGIARTI000048254602",
+          "target_id": "LEGIARTI000037703897",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2018-11-26"
+          ]
+        },
+        {
+          "src_code": "Code des transports",
+          "src_num": "L5731-2",
+          "target_num": "L5112-1-9",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "le registre des drones sous pavillon français",
+          "verdict": "real_slip_typography",
+          "note": "'le registre des drones' vs 'un registre des drones'",
+          "src_id": "LEGIARTI000044874653",
+          "target_id": "LEGIARTI000044835526",
+          "regime": "identite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code des transports",
+          "src_num": "L6773-9",
+          "target_num": "L6351-5",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "articles L. 55 et L. 56 du code des postes et communications électroniques",
+          "verdict": "real_slip_typography",
+          "note": "'postes et communications' vs 'postes et des communications'",
+          "src_id": "LEGIARTI000023077329",
+          "target_id": "LEGIARTI000023078043",
+          "regime": "specialite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de l'action sociale et des familles",
+          "src_num": "R522-2",
+          "target_num": "R262-69-1",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "l'opérateur France Travail dans les conditions prévues au IV de l'article 262-37",
+          "verdict": "real_slip_typography",
+          "note": "'article 262-37' vs 'article L. 262-37'",
+          "src_id": "LEGIARTI000051679844",
+          "target_id": "LEGIARTI000051678976",
+          "regime": "identite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de la commande publique",
+          "src_num": "R2681-3",
+          "target_num": "R2131-8",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "de l'Union européenne dans les conditions prévues à l'article R. 2131-19 et R. 2131-20",
+          "verdict": "real_slip_typography",
+          "note": "'prévues à l'article R. 2131-19 et R. 2131-20' vs 'prévues aux articles...'",
+          "src_id": "LEGIARTI000050930344",
+          "target_id": "LEGIARTI000037730783",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2018-12-03"
+          ]
+        },
+        {
+          "src_code": "Code général des collectivités territoriales",
+          "src_num": "L1872-1",
+          "target_num": "L1612-7",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "à compter de l'exercice 1997",
+          "verdict": "trivial_case_accent",
+          "note": "'à compter' vs 'A compter' (accented capital)",
+          "src_id": "LEGIARTI000027573985",
+          "target_id": "LEGIARTI000051731686",
+          "regime": "specialite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code de l'entrée et du séjour des étrangers et du droit d'asile.",
+          "src_num": "R764-3",
+          "target_num": "R744-26",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "et lorsqu'ils sont présents, avec les agents de l'Office français de l'immigration et de l'intégration chargés de l'assistance humanitaire",
+          "verdict": "trivial_punct",
+          "note": "Comma after 'et'",
+          "src_id": "LEGIARTI000042805050",
+          "target_id": "LEGIARTI000042805268",
+          "regime": "specialite",
+          "class_v2_2": "frozen_never",
+          "freeze_dates_v2_2": [
+            "2020-12-16"
+          ]
+        },
+        {
+          "src_code": "Code de l'action sociale et des familles",
+          "src_num": "R543-1",
+          "target_num": "R313-1",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "et à l'issue d'un appel à candidatures organisé dans des conditions fixées par le président du conseil général",
+          "verdict": "real_slip_substance",
+          "note": "'appel à candidatures ... conseil général' vs 'appel à candidature ... conseil départemental'",
+          "src_id": "LEGIARTI000051839711",
+          "target_id": "LEGIARTI000036589575",
+          "regime": "identite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code forestier (nouveau)",
+          "src_num": "L179-3",
+          "target_num": "L161-19",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "le jour même, ou au plus tard le premier jour ouvré qui suit",
+          "verdict": "real_slip_typography",
+          "note": "Target L161-19 typo: 'le jour même où,' instead of 'le jour même, ou'",
+          "src_id": "LEGIARTI000029588246",
+          "target_id": "LEGIARTI000025246253",
+          "regime": "specialite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code des transports",
+          "src_num": "L4621-2",
+          "target_num": "L4462-5",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "le conseil d'administration de Voies navigables de France ou, par dérogation, son directeur général,",
+          "verdict": "real_slip_substance",
+          "note": "'par dérogation' vs 'par délégation'",
+          "src_id": "LEGIARTI000023082109",
+          "target_id": "LEGIARTI000023082434",
+          "regime": "identite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code des transports",
+          "src_num": "L4641-2",
+          "target_num": "L4462-5",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "le conseil d'administration de Voies navigables de France ou, par dérogation, son directeur général,",
+          "verdict": "real_slip_substance",
+          "note": "'par dérogation' vs 'par délégation'",
+          "src_id": "LEGIARTI000023082024",
+          "target_id": "LEGIARTI000023082434",
+          "regime": "identite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        },
+        {
+          "src_code": "Code des transports",
+          "src_num": "L6763-6",
+          "target_num": "L6342-4",
+          "class": "never",
+          "freeze_dates": [],
+          "matching_versions": [],
+          "old_text": "ou ressortissant à un Etat membre de l'Union européenne",
+          "verdict": "real_slip_typography",
+          "note": "'ressortissant à un Etat membre' vs 'ressortissant d'un Etat membre'",
+          "src_id": "LEGIARTI000044191663",
+          "target_id": "LEGIARTI000051531553",
+          "regime": "specialite",
+          "class_v2_2": "never",
+          "freeze_dates_v2_2": []
+        }
+      ],
+      "distinct_in_sample": 27,
+      "verdict_counts": {
+        "real_slip_typography": 8,
+        "real_absent": 3,
+        "real_slip_substance": 15,
+        "trivial_punct": 3,
+        "trivial_case_accent": 1
+      }
+    }
+  },
+  "version": "v2.2 (post-Claude review: added src_id/target_id, relabelled past_only by Lifou/regime, split typography vs substance)"
+}

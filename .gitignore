@@ -8,4 +8,6 @@ data/*.sqlite-shm
 lean/.lake/
 .DS_Store
 data/*.pkl
+data/patch_target_versions.json
+data/patch_src_sections.json
 results/graph_findings.json

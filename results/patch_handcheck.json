@@ -1,0 +1,185 @@
+{
+ "method": "30 drawn at random (seed 11) from the 450 failing instructions with no freeze wording anywhere; read by hand against the target's current text and the instruction's own clause. Then 12 more from 'past_only' with the target named in the clause (seed 5): all 12 match the pattern.",
+ "sample": [
+  {
+   "src": "Code de l'action sociale et des familles L522-20",
+   "target": "L262-8",
+   "old_text": "Le décret mentionné au premier alinéa",
+   "label": "wrong_target"
+  },
+  {
+   "src": "Code pénitentiaire L774-3",
+   "target": "L322-3",
+   "old_text": "dans le respect des conditions prévues par les dispositions de l'article L. 6141-5 du code de la santé publique",
+   "label": "real"
+  },
+  {
+   "src": "Code de la santé publique R5522-4",
+   "target": "R5221-1",
+   "old_text": "mentionnés au 8° de l'article L. 4211-1",
+   "label": "wrong_target"
+  },
+  {
+   "src": "Code de la commande publique R2681-3",
+   "target": "R2151-13",
+   "old_text": "au sens de la recommandation 2003/361/ CE de la Commission du 6 mai 2003 concernant la définition des micro, petites et moyennes entreprises",
+   "label": "trivial"
+  },
+  {
+   "src": "Code de la sécurité intérieure L346-2",
+   "target": "L313-4",
+   "old_text": "articles L. 762-1 et L. 762-2 du code de commerce",
+   "label": "real"
+  },
+  {
+   "src": "Code de l'action sociale et des familles R552-4",
+   "target": "L552-3",
+   "old_text": "de l'un ou de l'autre des membres mentionnés aux 1°, 2° et 3° de l'article L. 224-2",
+   "label": "wrong_target"
+  },
+  {
+   "src": "Code de la santé publique D4421-1",
+   "target": "D4421-1",
+   "old_text": "le conseil dans le ressort duquel est située leur dernière résidence professionnelle",
+   "label": "wrong_target"
+  },
+  {
+   "src": "Code de la commande publique R2681-3",
+   "target": "R2111-9",
+   "old_text": "de l'Union européenne dans les conditions prévues aux articles R. 2131-19 et R. 2131-20",
+   "label": "wrong_target"
+  },
+  {
+   "src": "Code de l'entrée et du séjour des étrangers et du droit d'asile. R595-3",
+   "target": "R532-71",
+   "old_text": "ministre de l'intérieur et au ministre chargé de l'asile, qui disposent d'une semaine pour produire leurs observations",
+   "label": "real"
+  },
+  {
+   "src": "Code rural R582-41",
+   "target": "R526-1",
+   "old_text": "dans le département ou l'arrondissement où la société a son siège",
+   "label": "real"
+  },
+  {
+   "src": "Code rural R582-24",
+   "target": "R524-19",
+   "old_text": "et de l'article 25 du décret pris pour son application dans les conditions et suivant les modalités prévues par ces articles",
+   "label": "real"
+  },
+  {
+   "src": "Code des relations entre le public et l'administration R572-6",
+   "target": "R134-24",
+   "old_text": "les chambres d'agriculture, les chambres de commerce et d'industrie et les chambres des métiers et de l'artisanat",
+   "label": "real"
+  },
+  {
+   "src": "Code de la santé publique D4422-1",
+   "target": "D4422-1",
+   "old_text": "le conseil de l'ordre dont ils relèvent",
+   "label": "wrong_target"
+  },
+  {
+   "src": "Code de la mutualité R211-3",
+   "target": "L211-8",
+   "old_text": "R. 321-1 du code des assurances",
+   "label": "wrong_target"
+  },
+  {
+   "src": "Code de l'entrée et du séjour des étrangers et du droit d'asile. R446-3",
+   "target": "R421-41",
+   "old_text": "en infraction avec les dispositions de l'article L. 5221-8 du code du travail ou a méconnu les dispositions de l'article L. 5221-5 du même code",
+   "label": "wrong_target"
+  },
+  {
+   "src": "Code de l'entrée et du séjour des étrangers et du droit d'asile. R443-3",
+   "target": "R426-20",
+   "old_text": "établissement public de santé ou l'organisme de formation",
+   "label": "real"
+  },
+  {
+   "src": "Code général de la fonction publique R372-5",
+   "target": "L8",
+   "old_text": "sur proposition du conseil départemental de la citoyenneté et de l'autonomie du département où se situe le chef-lieu de région",
+   "label": "wrong_target"
+  },
+  {
+   "src": "Code rural R582-27",
+   "target": "R524-31",
+   "old_text": "dans le même département ou dans un département limitrophe",
+   "label": "real"
+  },
+  {
+   "src": "Code général des collectivités territoriales L5843-4",
+   "target": "L5722-1",
+   "old_text": "et celles des articles L. 3312-4, L. 3312-2 et L. 3341-1",
+   "label": "real"
+  },
+  {
+   "src": "Code de l'action sociale et des familles L522-20",
+   "target": "L262-8",
+   "old_text": "Les organismes chargés de l'instruction des demandes et du service du revenu de solidarité active, mentionnés aux articles L. 262-15 et L. 262-16, assistent",
+   "label": "wrong_target"
+  },
+  {
+   "src": "Code de l'action sociale et des familles L542-4",
+   "target": "L241-3",
+   "old_text": ", ou qui a été classée dans la catégorie mentionnée au 3° de l'article L. 341-4 du code de la sécurité sociale",
+   "label": "trivial"
+  },
+  {
+   "src": "Code général des collectivités territoriales D5842-6",
+   "target": "R5211-23",
+   "old_text": "et des communes associées dans le cadre des chartes intercommunales",
+   "label": "real"
+  },
+  {
+   "src": "Code général des collectivités territoriales R2513-14-1",
+   "target": "R2513-5",
+   "old_text": "service départemental d'incendie et de secours",
+   "label": "wrong_target"
+  },
+  {
+   "src": "Code de la santé publique D1446-10",
+   "target": "D1446-8",
+   "old_text": "mais peut être membre d'une ou de plusieurs commissions spécialisées mentionnées à l'article D. 1432-31",
+   "label": "wrong_target"
+  },
+  {
+   "src": "Code de la commande publique L2651-6",
+   "target": "L2512-1",
+   "old_text": "hors du territoire de l'Union européenne",
+   "label": "wrong_target"
+  },
+  {
+   "src": "Code des transports L4631-2",
+   "target": "L4462-5",
+   "old_text": "le conseil d'administration de Voies navigables de France ou, par dérogation, son directeur général,",
+   "label": "real"
+  },
+  {
+   "src": "Code civil 33",
+   "target": "21-28",
+   "old_text": "tribunal de grande instance",
+   "label": "wrong_target"
+  },
+  {
+   "src": "Code de commerce D917-7",
+   "target": "D711-67-1",
+   "old_text": "de l'industrie, du commerce et des services",
+   "label": "real"
+  },
+  {
+   "src": "Code de l'entrée et du séjour des étrangers et du droit d'asile. L593-2",
+   "target": "L581-8",
+   "old_text": "sur le territoire français",
+   "label": "wrong_target"
+  },
+  {
+   "src": "Code de l'action sociale et des familles R542-6",
+   "target": "L262-16",
+   "old_text": "ou de la caisse de mutualité sociale agricole",
+   "label": "wrong_target"
+  }
+ ]
+}
