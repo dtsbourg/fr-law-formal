@@ -32,6 +32,7 @@ import sqlite3
 from pathlib import Path
 
 GRAPH_PATH = "data/legi_graph.sqlite"
+ARCHIVE_DATE = "2026-11-08"
 OUT = Path("results/graph_findings.json")
 DESCENT = ("CONCORDE", "TRANSFERE", "TRANSFERT")
 # A recodifying text usually says that references to what it repealed now point
@@ -54,9 +55,42 @@ def norm_num(num: str) -> str:
     return re.sub(r"[\s.*]", "", num or "").upper()
 
 
+def _num_regex(num: str) -> re.Pattern | None:
+    """Regex matching article number `num` at word/number boundaries (avoids 'L12' matching 'L123-4')."""
+    raw = (num or "").strip()
+    if not raw:
+        return None
+    # Split optional leading letter prefix (L, R, D, A, LO, etc.) + optional * + body
+    m = re.match(r"^([A-Za-z]+)\*?\s*\.?\s*(.+)$", raw)
+    if m:
+        pat = re.escape(m.group(1)) + r"\*?\.?\s*" + re.escape(m.group(2))
+    else:
+        pat = re.escape(raw)
+    # Allow flexible whitespace inside multi-word numbers like "39 decies B" or "L 123-4"
+    pat = re.sub(r"\\\s+", r"\\s+", pat)
+    return re.compile(r"(?<![A-Za-z0-9])" + pat + r"(?![0-9-])", re.I)
+
+
 def mentions(text: str, num: str) -> bool:
-    n = norm_num(num)
-    return bool(n) and n in re.sub(r"[\s.*]", "", text or "").upper()
+    rx = _num_regex(num)
+    return bool(rx and rx.search(text or ""))
+
+
+def is_deliberate(text: str, num: str) -> bool:
+    """Check DELIBERATE wording in a ±180-char window around each mention of `num` (not the whole article)."""
+    rx = _num_regex(num)
+    if not rx or not text:
+        return False
+    matches = list(rx.finditer(text))
+    if not matches:
+        return False
+    # Considered deliberate only if EVERY mention of `num` sits near deliberate/historical phrasing
+    for m in matches:
+        lo = max(0, m.start() - 180)
+        hi = min(len(text), m.end() + 180)
+        if not DELIBERATE.search(text[lo:hi]):
+            return False
+    return True
 
 
 def range_bound(text: str, num: str) -> bool:
@@ -89,15 +123,26 @@ def main() -> None:
     print(f"Citing direction: sens={sens} "
           + ", ".join(f"{s}: {d['target_number_in_text']}/{d['sampled']}" for s, d in direction.items()))
 
-    in_force_nums = {(t, norm_num(n)) for t, n in conn.execute("SELECT text_title, num FROM nodes WHERE in_force = 1")}
-    versions = collections.defaultdict(set)  # (title, num) -> version ids
-    last_end = collections.defaultdict(str)  # (title, num) -> date the last version ended
-    for i, t, n, fin in conn.execute("SELECT id, text_title, num, date_fin FROM nodes"):
-        versions[(t, norm_num(n))].add(i)
-        last_end[(t, norm_num(n))] = max(last_end[(t, norm_num(n))], fin or "")
+    # Treat a number as in force if any non-"mort-né" version is marked in_force,
+    # covers the archive date (2026-11-08), or comes back via a future VIGUEUR_DIFF version.
+    in_force_nums = {
+        (cid, norm_num(n))
+        for cid, n in conn.execute(
+            """SELECT text_cid, num FROM nodes
+               WHERE in_force = 1
+                  OR (etat != '' AND etat NOT LIKE '%MORT_NE%'
+                      AND ((date_debut <= ? AND date_fin > ?) OR etat = 'VIGUEUR_DIFF'))""",
+            (ARCHIVE_DATE, ARCHIVE_DATE),
+        )
+    }
+    versions = collections.defaultdict(set)  # (text_cid, num) -> version ids
+    last_end = collections.defaultdict(str)  # (text_cid, num) -> date the last version ended
+    for i, cid, n, fin in conn.execute("SELECT id, text_cid, num, date_fin FROM nodes"):
+        versions[(cid, norm_num(n))].add(i)
+        last_end[(cid, norm_num(n))] = max(last_end[(cid, norm_num(n))], fin or "")
     alive = {i for (i,) in conn.execute("SELECT id FROM nodes WHERE alive = 1")}
 
-    # Article (title, num) -> ids of articles in force that descend from it.
+    # Article (text_cid, num) -> ids of articles in force that descend from it.
     descends = collections.defaultdict(set)
     node_key = {i: k for k, ids in versions.items() for i in ids}
     for src, dst in conn.execute(
@@ -115,14 +160,17 @@ def main() -> None:
                    if SUBSTITUTION.search(x or "")}
 
     rows = conn.execute(
-        """SELECT s.id, s.kind, s.text_title, s.num, s.text, d.text_title, d.num, d.etat, d.date_fin
+        """SELECT s.id, s.kind, s.text_cid, s.text_title, s.num, s.text,
+                  d.text_cid, d.text_title, d.num, d.etat, d.date_fin
            FROM links l JOIN nodes s ON s.id = l.src_id JOIN nodes d ON d.id = l.dst_id
            WHERE l.typelien = 'CITATION' AND l.sens = ? AND s.in_force = 1""",
         (sens,),
     )
     dangling, seen = [], set()
-    for sid, kind, stitle, snum, stext, dtitle, dnum, detat, dfin in rows:
-        key = (dtitle, norm_num(dnum))
+    for sid, kind, scid, stitle, snum, stext, dcid, dtitle, dnum, detat, dfin in rows:
+        if not detat:
+            continue  # drop empty LEGI placeholders (no etat, dates 2999-01-01)
+        key = (dcid, norm_num(dnum))
         if key in in_force_nums or (sid, key) in seen:
             continue
         seen.add((sid, key))
@@ -131,8 +179,10 @@ def main() -> None:
         dangling.append({
             "src_id": sid,
             "src_kind": kind,
+            "src_cid": scid,
             "src_text": stitle,
             "src_num": snum,
+            "cited_cid": dcid,
             "cited_text": dtitle,
             "cited_num": dnum,
             "cited_end": last_end[key] or dfin,
@@ -140,7 +190,7 @@ def main() -> None:
             else "redirected" if repealed_by.get(key, "").split(" - art.")[0] in redirecting
             else "repealed",
             "repealed_by": repealed_by.get(key, ""),
-            "deliberate": bool(DELIBERATE.search(stext or "")),
+            "deliberate": is_deliberate(stext, dnum),
             "range_bound": range_bound(stext, dnum),
         })
 
@@ -167,7 +217,7 @@ def main() -> None:
     # Regulatory articles whose basis in their own code's legislative part is gone.
     by_src = collections.defaultdict(list)
     for r in live:
-        if r["src_kind"] == "code" and r["src_text"] == r["cited_text"]:
+        if r["src_kind"] == "code" and r["src_cid"] == r["cited_cid"]:
             by_src[(r["src_id"], r["src_text"], r["src_num"])].append(r)
     cites_L = collections.defaultdict(set)
     for sid, title, num, dnum in conn.execute(
