@@ -49,7 +49,9 @@ To reproduce the full Python + CamemBERT + Z3 pipeline from DILA's open-data dum
 │   ├── hybrid_camembert.py       # Hybrid CamemBERT (fr_dep_news_trf) dependency parser + word-number lexer + Z3
 │   ├── check_extra_l2.py         # Impossible slash dates & same-clause numeric unsat checks
 │   ├── cross_article_lr_v2.py    # Cross-article L. vs R./D. miner (67,278 pairs + CamemBERT embeddings + Z3)
-│   └── history_check.py          # Regression test: reruns the table check on every past version of every table
+│   ├── history_check.py          # Regression test: reruns the table check on every past version of every table
+│   ├── build_graph.py            # Reference graph of all LEGI articles, codes and uncodified texts (data/legi_graph.sqlite)
+│   └── graph_checks.py           # Dangling references: citations to article numbers with nothing in force
 ├── lean/
 │   ├── FrLaw.lean                # Top-level target importing all verified modules
 │   └── FrLaw/
