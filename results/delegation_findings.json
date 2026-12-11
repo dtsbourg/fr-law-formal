@@ -1,0 +1,30 @@
+{
+ "status": "not_yet_tested",
+ "funnel": {
+  "total_pairs": 12964,
+  "rd_has_value": 801,
+  "l_has_bound": 822,
+  "both_readable": 42,
+  "same_unit": 15,
+  "reached_comparison": 4
+ },
+ "findings": [
+  {
+   "kind": "delegation_floor_breached",
+   "code": "Code monétaire et financier",
+   "l_num": "L621-5-3",
+   "l_id": "LEGIARTI000050372858",
+   "l_date": "2026-07-01",
+   "l_bound": 1000,
+   "l_span": "ne peut être inférieur à 1 000 euros",
+   "l_sent": "Son taux est fixé par décret et ne peut excéder 0,25 pour mille et son montant ne peut être inférieur à 1 000 euros.",
+   "rd_num": "D621-29",
+   "rd_id": "LEGIARTI000051240561",
+   "rd_date": "2026-07-01",
+   "rd_val": 450,
+   "rd_span": "est fixée à 450 euros",
+   "rd_sent": "621-5-3 est fixée à 450 euros.",
+   "unit": "euros"
+  }
+ ]
+}
