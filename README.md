@@ -26,9 +26,40 @@ Every finding here is:
 
 ---
 
+## Checks Across Articles
+
+French codes refer to each other and edit each other. These checks look for places where one article changed and another did not follow.
+
+| Check | Result | How far to trust it |
+|---|---|---|
+| **Find-and-replace clauses** ("à l'article X, les mots « A » sont remplacés par les mots « B »"): are the words still there? | At least **61** clauses quote words their target does not contain | All 61 were read by hand. They cover only territories where national amendments apply automatically, and only clauses that name their target. The codes hold 6,084 such clauses in all |
+| **The same clauses, where an overseas territory keeps an older version** | **7** clauses do not match the version that applies there | Checked by hand against that version |
+| **References to repealed articles** | **1,902** references, from 1,560 articles in force | 49 of 50 sampled at random were right |
+| **Retirement age** ([`Retraite.lean`](lean/FrLaw/Retraite.lean)) | 11 theorems, mostly about every birth month from September 1961 on | Each number is stored with the sentence it comes from |
+| **Family benefits** ([`AllocationsFamiliales.lean`](lean/FrLaw/AllocationsFamiliales.lean)) | 7 theorems. Total resources never drop as income rises, as long as the two phase-out bands do not overlap | The model was written by hand. Shared custody and the one-year flat allowance are left out |
+| **Decrees against the limits set by their statute** | Not yet tested | Only 4 of 12,964 pairs reach a comparison, because number words are not read yet. The one alarm it raises is false: it compares a fee with the minimum set for a different fee |
+
+**Which version applies matters.** In New Caledonia, French Polynesia, Wallis-et-Futuna and the southern territories, an amendment generally applies only if it says so. A clause that fails against today's text can be correct there. `patch_history.py` reads which version each territory uses and keeps the undecided cases apart.
+
+The other classes in `results/patch_history.json` still contain false alarms, so their totals are not counts of errors. [EXPLORATION.md](EXPLORATION.md) has the method, the corrections made along the way and the open questions.
+
+To rerun these checks, build the two databases from the DILA archive (see [REPORT.md](REPORT.md)), then:
+
+```bash
+.venv/bin/python src/ingest_legi.py        # data/legi_codes.sqlite
+.venv/bin/python src/build_graph.py        # data/legi_graph.sqlite, about ten minutes
+.venv/bin/python src/graph_checks.py       # references to repealed articles
+.venv/bin/python src/patch_checks.py       # find-and-replace clauses against today's text
+.venv/bin/python src/patch_history.py      # the same clauses against past and overseas versions
+.venv/bin/python src/delegation_checks.py  # decrees against statutes
+.venv/bin/python src/check_retraite.py     # retirement rules, then the Lean file
+```
+
+---
+
 ## Quick Verification (5 seconds)
 
-If you have Lean 4 (`elan`) installed, you can verify every L2 and L3 theorem right away:
+If you have Lean 4 (`elan`) installed, you can verify every theorem right away:
 
 ```bash
 cd lean
@@ -41,6 +72,7 @@ To reproduce the full Python + CamemBERT + Z3 pipeline from DILA's open-data dum
 
 ```text
 ├── REPORT.md                     # Full technical report, benchmarks, and complete findings catalog
+├── EXPLORATION.md                # Working notes on the checks across articles: method, corrections, open questions
 ├── src/
 │   ├── ingest_legi.py            # Streams DILA LEGI global tar.gz into SQLite (76 Codes, 165,362 articles in force)
 │   ├── lexer_l2.py               # Stage 1 deterministic French date/comparator/unit lexer + Z3 checks
@@ -52,6 +84,9 @@ To reproduce the full Python + CamemBERT + Z3 pipeline from DILA's open-data dum
 │   ├── history_check.py          # Regression test: reruns the table check on every past version of every table
 │   ├── build_graph.py            # Reference graph of all LEGI articles, codes and uncodified texts (data/legi_graph.sqlite)
 │   ├── graph_checks.py           # Dangling references: citations to article numbers with nothing in force
+│   ├── patch_checks.py           # Find-and-replace clauses: finds each target and looks for the quoted words
+│   ├── patch_history.py          # The same clauses against past versions and overseas version tables
+│   ├── delegation_checks.py      # Decrees against the limits in their statute (not yet tested)
 │   ├── rulebook.py               # Rules extracted from prose: piecewise cases, each with a verbatim quote checked against the text
 │   ├── clusters/retraite.py      # Retirement age (CSS L. 161-17-2, L. 161-17-3, D. 351-1-1) in that format
 │   └── check_retraite.py         # Z3 checks on the retirement cluster; writes lean/FrLaw/Retraite.lean
@@ -71,6 +106,7 @@ To reproduce the full Python + CamemBERT + Z3 pipeline from DILA's open-data dum
 │       ├── Succession.lean       # L3: Code civil (Art. 913, 914-1)
 │       ├── ProcedurePenale.lean  # L3: Code de procédure pénale (Art. 7..9, 63, 706-88)
 │       ├── DroitAuteur.lean      # L3: Code de la propriété intellectuelle (L. 123-1..L. 123-4)
-│       └── Retraite.lean         # Retirement age across L. 161-17-2, L. 161-17-3, D. 351-1-1 (generated, 11 theorems)
-└── results/                      # JSON outputs from each extractor
+│       ├── Retraite.lean         # Retirement age across L. 161-17-2, L. 161-17-3, D. 351-1-1 (generated, 11 theorems)
+│       └── AllocationsFamiliales.lean # Family benefits across L. 521-1, L. 521-3, R. 521-1, D. 521-1, D. 521-3 (7 theorems)
+└── results/                      # JSON outputs from each extractor, plus the hand checks
 ```
